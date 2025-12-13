@@ -38,6 +38,27 @@ impl EventHandler {
 pub fn handle_key_event(app: &mut crate::tui::App, key: KeyEvent) -> Result<()> {
     use crate::tui::app::ViewMode;
 
+    // Handle search mode separately
+    if app.search_mode {
+        match key.code {
+            KeyCode::Esc => {
+                app.exit_search_mode();
+            }
+            KeyCode::Enter => {
+                app.exit_search_mode();
+            }
+            KeyCode::Backspace => {
+                app.search_backspace();
+            }
+            KeyCode::Char(c) => {
+                app.search_add_char(c);
+            }
+            _ => {}
+        }
+        return Ok(());
+    }
+
+    // Normal mode key handling
     match key.code {
         // Quit application
         KeyCode::Char('q') | KeyCode::Esc => {
@@ -55,12 +76,36 @@ pub fn handle_key_event(app: &mut crate::tui::App, key: KeyEvent) -> Result<()> 
         KeyCode::Char('?') | KeyCode::F(1) => {
             app.show_help();
         }
+        // Enter search mode
+        KeyCode::Char('/') => {
+            app.enter_search_mode();
+        }
         // Navigation (vim-like)
         KeyCode::Char('j') | KeyCode::Down => {
             app.next_table();
         }
         KeyCode::Char('k') | KeyCode::Up => {
             app.previous_table();
+        }
+        // Jump to first/last
+        KeyCode::Char('g') => {
+            app.jump_to_first();
+        }
+        KeyCode::Char('G') => {
+            app.jump_to_last();
+        }
+        // Page navigation
+        KeyCode::PageDown => {
+            // Jump 10 tables down
+            for _ in 0..10 {
+                app.next_table();
+            }
+        }
+        KeyCode::PageUp => {
+            // Jump 10 tables up
+            for _ in 0..10 {
+                app.previous_table();
+            }
         }
         // Toggle view mode
         KeyCode::Tab | KeyCode::Char(' ') => {

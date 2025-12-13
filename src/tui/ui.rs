@@ -32,7 +32,14 @@ pub fn render(f: &mut Frame, app: &App) {
 
 fn render_header(f: &mut Frame, area: Rect, app: &App) {
     let title = if let Some(db) = &app.database {
-        format!("DBView - {} ({} tables)", db.name, db.tables.len())
+        let visible_count = app.get_visible_tables().len();
+        let total_count = db.tables.len();
+        
+        if app.search_mode || !app.search_query.is_empty() {
+            format!("DBView - {} ({}/{} tables)", db.name, visible_count, total_count)
+        } else {
+            format!("DBView - {} ({} tables)", db.name, total_count)
+        }
     } else {
         "DBView - No database loaded".to_string()
     };
@@ -46,13 +53,25 @@ fn render_header(f: &mut Frame, area: Rect, app: &App) {
 }
 
 fn render_footer(f: &mut Frame, area: Rect, app: &App) {
-    let help_text = match app.view_mode {
-        ViewMode::Help => "q/ESC: Back | ",
-        _ => "q: Quit | ?: Help | j/k: Navigate | Tab: Switch View | Enter: Details",
+    let help_text = if app.search_mode {
+        format!("Search: {} | ESC: Exit search | Enter: Confirm", app.search_query)
+    } else if !app.search_query.is_empty() {
+        format!("Filter: '{}' | /: New search | ESC: Clear", app.search_query)
+    } else {
+        match app.view_mode {
+            ViewMode::Help => "q/ESC: Back".to_string(),
+            _ => "/: Search | g/G: Jump | PgUp/PgDn: Page | Tab: Switch | q: Quit".to_string(),
+        }
+    };
+
+    let style = if app.search_mode {
+        Style::default().fg(Color::Yellow).add_modifier(Modifier::BOLD)
+    } else {
+        Style::default().fg(Color::Gray)
     };
 
     let footer = Paragraph::new(help_text)
-        .style(Style::default().fg(Color::Gray))
+        .style(style)
         .alignment(Alignment::Center)
         .block(Block::default().borders(Borders::ALL));
 
@@ -60,7 +79,7 @@ fn render_footer(f: &mut Frame, area: Rect, app: &App) {
 }
 
 fn render_table_list(f: &mut Frame, area: Rect, app: &App) {
-    let Some(db) = &app.database else {
+    let Some(_db) = &app.database else {
         let msg = Paragraph::new("No database loaded")
             .style(Style::default().fg(Color::Red))
             .alignment(Alignment::Center)
@@ -69,12 +88,21 @@ fn render_table_list(f: &mut Frame, area: Rect, app: &App) {
         return;
     };
 
-    let items: Vec<ListItem> = db
-        .tables
+    let visible_tables = app.get_visible_tables();
+    
+    if visible_tables.is_empty() && !app.search_query.is_empty() {
+        let msg = Paragraph::new(format!("No tables match '{}'", app.search_query))
+            .style(Style::default().fg(Color::Yellow))
+            .alignment(Alignment::Center)
+            .block(Block::default().borders(Borders::ALL).title("Tables"));
+        f.render_widget(msg, area);
+        return;
+    }
+
+    let items: Vec<ListItem> = visible_tables
         .iter()
-        .enumerate()
-        .map(|(i, table)| {
-            let style = if i == app.selected_table_index {
+        .map(|(original_idx, table)| {
+            let style = if *original_idx == app.selected_table_index {
                 Style::default()
                     .fg(Color::Yellow)
                     .add_modifier(Modifier::BOLD)
@@ -82,21 +110,43 @@ fn render_table_list(f: &mut Frame, area: Rect, app: &App) {
                 Style::default()
             };
 
-            let content = format!(
-                "{} ({} columns)",
-                table.name,
-                table.columns.len()
-            );
+            let content = if !app.search_query.is_empty() {
+                // Highlight matching part
+                let query_lower = app.search_query.to_lowercase();
+                let name_lower = table.name.to_lowercase();
+                
+                if let Some(pos) = name_lower.find(&query_lower) {
+                    let before = &table.name[..pos];
+                    let matched = &table.name[pos..pos + app.search_query.len()];
+                    let after = &table.name[pos + app.search_query.len()..];
+                    
+                    vec![
+                        Span::raw(before),
+                        Span::styled(matched, Style::default().fg(Color::Green).add_modifier(Modifier::BOLD)),
+                        Span::raw(format!("{} ({} columns)", after, table.columns.len())),
+                    ]
+                } else {
+                    vec![Span::raw(format!("{} ({} columns)", table.name, table.columns.len()))]
+                }
+            } else {
+                vec![Span::raw(format!("{} ({} columns)", table.name, table.columns.len()))]
+            };
 
-            ListItem::new(content).style(style)
+            ListItem::new(Line::from(content)).style(style)
         })
         .collect();
+
+    let title = if !app.search_query.is_empty() {
+        format!("Tables - Filter: '{}'", app.search_query)
+    } else {
+        "Tables (/: search, g/G: jump)".to_string()
+    };
 
     let list = List::new(items)
         .block(
             Block::default()
                 .borders(Borders::ALL)
-                .title("Tables (j/k to navigate)"),
+                .title(title),
         )
         .highlight_style(
             Style::default()

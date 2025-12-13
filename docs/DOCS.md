@@ -6,7 +6,7 @@ This project has a streamlined documentation structure designed for clarity:
 
 ### User Documentation
 
-1. **[README.md](README.md)** - Start here!
+1. **[README.md](../README.md)** - Start here!
    - Project overview
    - Features and benefits
    - Installation and quick start
@@ -39,7 +39,7 @@ This project has a streamlined documentation structure designed for clarity:
    - Code style guidelines
    - PR process
 
-6. **[CHANGELOG.md](CHANGELOG.md)** - Version history
+6. **[CHANGELOG.md](../CHANGELOG.md)** - Version history
    - Release notes
    - Breaking changes
    - New features
@@ -54,7 +54,7 @@ This project has a streamlined documentation structure designed for clarity:
 
 ### Legal
 
-8. **[LICENSE](LICENSE)** - MIT License
+8. **[LICENSE](../LICENSE)** - MIT License
    - Open source license
    - Usage terms
 
@@ -65,11 +65,11 @@ This project has a streamlined documentation structure designed for clarity:
 **I want to...**
 
 → **Get started quickly**: Read [QUICKSTART.md](QUICKSTART.md)  
-→ **Understand features**: Read [README.md](README.md)  
+→ **Understand features**: Read [README.md](../README.md)  
 → **Connect to PostgreSQL**: Read [POSTGRES_SETUP.md](POSTGRES_SETUP.md)  
 → **Connect to MySQL**: Read [MYSQL_SETUP.md](MYSQL_SETUP.md)  
 → **Contribute code**: Read [CONTRIBUTING.md](CONTRIBUTING.md)  
-→ **See what's new**: Read [CHANGELOG.md](CHANGELOG.md)  
+→ **See what's new**: Read [CHANGELOG.md](../CHANGELOG.md)  
 → **Plan promotion**: Read [LAUNCH_PLAN.md](LAUNCH_PLAN.md)
 
 ---

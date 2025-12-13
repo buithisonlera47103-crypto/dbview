@@ -210,10 +210,11 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 
 ## 📝 Documentation
 
-- [Quick Start Guide](QUICKSTART.md)
-- [PostgreSQL Setup](POSTGRES_SETUP.md)
-- [MySQL Setup](MYSQL_SETUP.md)
-- [Testing Guide](TEST_DATABASES.md)
+- [Quick Start Guide](docs/QUICKSTART.md)
+- [PostgreSQL Setup](docs/POSTGRES_SETUP.md)
+- [MySQL Setup](docs/MYSQL_SETUP.md)
+- [Contributing Guide](docs/CONTRIBUTING.md)
+- [Launch Plan](docs/LAUNCH_PLAN.md)
 
 ## 📜 License
 

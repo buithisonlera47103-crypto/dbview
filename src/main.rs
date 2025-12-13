@@ -2,6 +2,7 @@ mod db;
 mod models;
 mod tui;
 mod export;
+mod analyzer;
 
 use anyhow::Result;
 use clap::Parser;

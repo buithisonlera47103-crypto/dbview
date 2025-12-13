@@ -270,7 +270,7 @@ impl DatabaseConnector for MySQLConnector {
 
     #[allow(dead_code)]
     async fn close(&mut self) -> Result<()> {
-        if let Some(mut conn) = self.conn.take() {
+        if let Some(conn) = self.conn.take() {
             let _ = conn.disconnect().await;
         }
         Ok(())

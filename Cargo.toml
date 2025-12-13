@@ -9,6 +9,10 @@ repository = "https://github.com/yourusername/dbview"
 keywords = ["database", "tui", "cli", "schema", "visualization"]
 categories = ["command-line-utilities", "database"]
 
+[lib]
+name = "dbview"
+path = "src/lib.rs"
+
 [[bin]]
 name = "dbview"
 path = "src/main.rs"

@@ -20,10 +20,27 @@ pub fn render(f: &mut Frame, app: &App) {
 
     render_header(f, chunks[0], app);
     
+    // Use split panel layout for better UX
     match app.view_mode {
         ViewMode::TableList => render_table_list(f, chunks[1], app),
-        ViewMode::TableDetail => render_table_detail(f, chunks[1], app),
-        ViewMode::ErDiagram => render_er_diagram(f, chunks[1], app),
+        ViewMode::TableDetail | ViewMode::ErDiagram => {
+            // Split screen: list on left, detail/diagram on right
+            let main_chunks = Layout::default()
+                .direction(Direction::Horizontal)
+                .constraints([
+                    Constraint::Percentage(30),  // Table list
+                    Constraint::Percentage(70),  // Detail/Diagram
+                ])
+                .split(chunks[1]);
+            
+            render_table_list(f, main_chunks[0], app);
+            
+            if app.view_mode == ViewMode::TableDetail {
+                render_table_detail(f, main_chunks[1], app);
+            } else {
+                render_er_diagram(f, main_chunks[1], app);
+            }
+        }
         ViewMode::Help => render_help(f, chunks[1]),
     }
     
@@ -234,28 +251,42 @@ fn render_er_diagram(f: &mut Frame, area: Rect, app: &App) {
 fn render_help(f: &mut Frame, area: Rect) {
     let help_text = vec![
         Line::from(vec![
-            Span::styled("DBView Help", Style::default().add_modifier(Modifier::BOLD)),
+            Span::styled("DBView Help", Style::default().add_modifier(Modifier::BOLD).fg(Color::Cyan)),
         ]),
         Line::from(""),
-        Line::from("Navigation:"),
-        Line::from("  j / ↓      - Move down"),
-        Line::from("  k / ↑      - Move up"),
-        Line::from("  Tab        - Switch view mode"),
-        Line::from("  Enter      - View table details"),
+        Line::from(vec![Span::styled("Navigation:", Style::default().fg(Color::Yellow))]),
+        Line::from("  j / ↓        - Move down"),
+        Line::from("  k / ↑        - Move up"),
+        Line::from("  g            - Jump to first table"),
+        Line::from("  G            - Jump to last table"),
+        Line::from("  PgUp/PgDn    - Page up/down (10 tables)"),
+        Line::from("  Tab / Space  - Switch view mode"),
+        Line::from("  Enter        - View table details"),
         Line::from(""),
-        Line::from("Commands:"),
-        Line::from("  ?          - Show this help"),
-        Line::from("  q / ESC    - Quit / Back"),
-        Line::from("  Ctrl+C     - Force quit"),
+        Line::from(vec![Span::styled("Search & Filter:", Style::default().fg(Color::Yellow))]),
+        Line::from("  /            - Enter search mode"),
+        Line::from("  (typing)     - Filter tables by name"),
+        Line::from("  ESC          - Exit search / Clear filter"),
+        Line::from("  Enter        - Confirm search"),
         Line::from(""),
-        Line::from("View Modes:"),
-        Line::from("  1. Table List    - Browse all tables"),
-        Line::from("  2. Table Detail  - View columns and constraints"),
-        Line::from("  3. ER Diagram    - Visualize relationships"),
+        Line::from(vec![Span::styled("Commands:", Style::default().fg(Color::Yellow))]),
+        Line::from("  ?            - Show this help"),
+        Line::from("  q / ESC      - Quit / Back"),
+        Line::from("  Ctrl+C       - Force quit"),
+        Line::from(""),
+        Line::from(vec![Span::styled("View Modes:", Style::default().fg(Color::Yellow))]),
+        Line::from("  1. Table List     - Browse all tables"),
+        Line::from("  2. Split View     - List + Detail (side-by-side)"),
+        Line::from("  3. ER Diagram     - Visualize relationships"),
+        Line::from(""),
+        Line::from(vec![Span::styled("Supported Databases:", Style::default().fg(Color::Green))]),
+        Line::from("  • SQLite      - ./database.db"),
+        Line::from("  • PostgreSQL  - postgres://user:pass@host/db"),
+        Line::from("  • MySQL       - mysql://user:pass@host/db"),
     ];
 
     let paragraph = Paragraph::new(help_text)
-        .block(Block::default().borders(Borders::ALL).title("Help"))
+        .block(Block::default().borders(Borders::ALL).title("Help - Press q to close"))
         .wrap(Wrap { trim: true });
 
     f.render_widget(paragraph, area);

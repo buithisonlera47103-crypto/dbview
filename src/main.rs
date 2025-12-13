@@ -49,10 +49,12 @@ async fn main() -> Result<()> {
             connector.extract_schema().await?
         }
         db::DatabaseType::PostgreSQL => {
-            anyhow::bail!("PostgreSQL support coming in Week 2!")
+            let mut connector = db::postgres::PostgresConnector::new(conn_str);
+            connector.connect().await?;
+            connector.extract_schema().await?
         }
         db::DatabaseType::MySQL => {
-            anyhow::bail!("MySQL support coming in Week 2!")
+            anyhow::bail!("MySQL support coming soon!")
         }
     };
 

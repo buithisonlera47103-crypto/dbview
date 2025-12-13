@@ -20,3 +20,12 @@ Thumbs.db
 *.sqlite
 *.sqlite3
 test_*.sql
+
+# Generated exports (examples)
+schema.*
+*.mermaid.md
+
+# Test outputs
+*_output.txt
+*_results.txt
+verification_*.txt

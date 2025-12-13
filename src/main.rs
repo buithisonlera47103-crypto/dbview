@@ -54,7 +54,9 @@ async fn main() -> Result<()> {
             connector.extract_schema().await?
         }
         db::DatabaseType::MySQL => {
-            anyhow::bail!("MySQL support coming soon!")
+            let mut connector = db::mysql::MySQLConnector::new(conn_str);
+            connector.connect().await?;
+            connector.extract_schema().await?
         }
     };
 

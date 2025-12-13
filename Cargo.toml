@@ -21,6 +21,7 @@ crossterm = "0.28"
 # Database drivers
 rusqlite = { version = "0.32", features = ["bundled"] }
 tokio-postgres = "0.7"
+mysql_async = "0.34"
 tokio = { version = "1", features = ["full"] }
 
 # Error handling and utilities

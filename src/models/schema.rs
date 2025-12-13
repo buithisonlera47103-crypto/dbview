@@ -21,10 +21,12 @@ impl Database {
         self.tables.push(table);
     }
 
+    #[allow(dead_code)]
     pub fn get_table(&self, name: &str) -> Option<&Table> {
         self.tables.iter().find(|t| t.name == name)
     }
 
+    #[allow(dead_code)]
     pub fn find_relations(&self, table_name: &str) -> Vec<&TableRelation> {
         self.relations
             .iter()
@@ -60,6 +62,7 @@ impl Table {
         self.columns.push(column);
     }
 
+    #[allow(dead_code)]
     pub fn get_column(&self, name: &str) -> Option<&Column> {
         self.columns.iter().find(|c| c.name == name)
     }

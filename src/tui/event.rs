@@ -7,6 +7,7 @@ use std::time::Duration;
 pub enum Event {
     Key(KeyEvent),
     Tick,
+    #[allow(dead_code)]
     Resize(u16, u16),
 }
 

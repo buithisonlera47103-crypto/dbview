@@ -1,5 +1,5 @@
 pub mod connector;
 pub mod sqlite;
 
-pub use connector::{DatabaseConnector, DatabaseType};
+pub use connector::DatabaseType;
 

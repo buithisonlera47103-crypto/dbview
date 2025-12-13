@@ -6,6 +6,7 @@ pub struct App {
     pub selected_table_index: usize,
     pub should_quit: bool,
     pub view_mode: ViewMode,
+    #[allow(dead_code)]
     pub search_query: String,
 }
 

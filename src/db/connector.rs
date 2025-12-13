@@ -31,12 +31,15 @@ pub trait DatabaseConnector {
     async fn extract_schema(&mut self) -> Result<Database>;
 
     /// Get the database type
+    #[allow(dead_code)]
     fn database_type(&self) -> DatabaseType;
 
     /// Test if the connection is alive
+    #[allow(dead_code)]
     async fn test_connection(&mut self) -> Result<bool>;
 
     /// Close the connection
+    #[allow(dead_code)]
     async fn close(&mut self) -> Result<()>;
 }
 

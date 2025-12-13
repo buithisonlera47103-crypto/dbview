@@ -1,6 +1,7 @@
 mod db;
 mod models;
 mod tui;
+mod export;
 
 use anyhow::Result;
 use clap::Parser;

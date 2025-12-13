@@ -1,0 +1,41 @@
+[package]
+name = "dbview"
+version = "0.1.0"
+edition = "2021"
+authors = ["DBView Contributors"]
+description = "Beautiful database schema visualization in your terminal"
+license = "MIT"
+repository = "https://github.com/yourusername/dbview"
+keywords = ["database", "tui", "cli", "schema", "visualization"]
+categories = ["command-line-utilities", "database"]
+
+[[bin]]
+name = "dbview"
+path = "src/main.rs"
+
+[dependencies]
+# TUI framework
+ratatui = "0.29"
+crossterm = "0.28"
+
+# Database drivers
+rusqlite = { version = "0.32", features = ["bundled"] }
+tokio-postgres = "0.7"
+tokio = { version = "1", features = ["full"] }
+
+# Error handling and utilities
+anyhow = "1.0"
+thiserror = "2.0"
+
+# CLI argument parsing
+clap = { version = "4.5", features = ["derive"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Async trait support
+async-trait = "0.1"
+
+[dev-dependencies]
+tempfile = "3.13"

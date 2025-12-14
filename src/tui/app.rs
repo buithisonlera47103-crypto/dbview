@@ -4,6 +4,7 @@ use crate::models::Database;
 pub struct App {
     pub database: Option<Database>,
     pub selected_table_index: usize,
+    pub selected_visible_index: usize,
     pub should_quit: bool,
     pub view_mode: ViewMode,
     pub search_query: String,
@@ -23,6 +24,7 @@ impl App {
         Self {
             database: None,
             selected_table_index: 0,
+            selected_visible_index: 0,
             should_quit: false,
             view_mode: ViewMode::TableList,
             search_query: String::new(),
@@ -30,18 +32,20 @@ impl App {
         }
     }
 
-    pub fn get_visible_tables(&self) -> Vec<(usize, &crate::models::Table)> {
+    /// Return visible table indices within the database (after filtering)
+    pub fn get_visible_tables(&self) -> Vec<usize> {
         if let Some(db) = &self.database {
             if self.search_query.is_empty() {
-                db.tables.iter().enumerate().collect()
-            } else {
-                let query_lower = self.search_query.to_lowercase();
-                db.tables
-                    .iter()
-                    .enumerate()
-                    .filter(|(_, t)| t.name.to_lowercase().contains(&query_lower))
-                    .collect()
+                return (0..db.tables.len()).collect();
             }
+
+            let query_lower = self.search_query.to_lowercase();
+            db.tables
+                .iter()
+                .enumerate()
+                .filter(|(_, t)| t.name.to_lowercase().contains(&query_lower))
+                .map(|(i, _)| i)
+                .collect()
         } else {
             Vec::new()
         }
@@ -50,11 +54,15 @@ impl App {
     pub fn enter_search_mode(&mut self) {
         self.search_mode = true;
         self.search_query.clear();
+        self.selected_visible_index = 0;
+        self.selected_table_index = 0;
     }
 
     pub fn exit_search_mode(&mut self) {
         self.search_mode = false;
         self.search_query.clear();
+        self.selected_visible_index = 0;
+        self.selected_table_index = 0;
     }
 
     pub fn search_add_char(&mut self, c: char) {
@@ -67,6 +75,8 @@ impl App {
 
     pub fn set_database(&mut self, database: Database) {
         self.database = Some(database);
+        self.selected_table_index = 0;
+        self.selected_visible_index = 0;
     }
 
     pub fn quit(&mut self) {
@@ -74,36 +84,39 @@ impl App {
     }
 
     pub fn next_table(&mut self) {
-        if let Some(db) = &self.database {
-            let table_count = db.tables.len();
-            if table_count > 0 {
-                self.selected_table_index = (self.selected_table_index + 1) % table_count;
-            }
+        let visible = self.get_visible_tables();
+        if visible.is_empty() {
+            return;
         }
+        self.selected_visible_index = (self.selected_visible_index + 1) % visible.len();
+        self.selected_table_index = visible[self.selected_visible_index];
     }
 
     pub fn previous_table(&mut self) {
-        if let Some(db) = &self.database {
-            let table_count = db.tables.len();
-            if table_count > 0 {
-                if self.selected_table_index == 0 {
-                    self.selected_table_index = table_count - 1;
-                } else {
-                    self.selected_table_index -= 1;
-                }
-            }
+        let visible = self.get_visible_tables();
+        if visible.is_empty() {
+            return;
         }
+        if self.selected_visible_index == 0 {
+            self.selected_visible_index = visible.len() - 1;
+        } else {
+            self.selected_visible_index -= 1;
+        }
+        self.selected_table_index = visible[self.selected_visible_index];
     }
 
     pub fn jump_to_first(&mut self) {
-        self.selected_table_index = 0;
+        self.selected_visible_index = 0;
+        if let Some(idx) = self.get_visible_tables().first() {
+            self.selected_table_index = *idx;
+        }
     }
 
     pub fn jump_to_last(&mut self) {
-        if let Some(db) = &self.database {
-            if !db.tables.is_empty() {
-                self.selected_table_index = db.tables.len() - 1;
-            }
+        let visible = self.get_visible_tables();
+        if !visible.is_empty() {
+            self.selected_visible_index = visible.len() - 1;
+            self.selected_table_index = *visible.last().unwrap();
         }
     }
 

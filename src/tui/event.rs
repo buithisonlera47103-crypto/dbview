@@ -1,5 +1,5 @@
 use anyhow::Result;
-use crossterm::event::{self, KeyCode, KeyEvent, KeyModifiers};
+use crossterm::event::{self, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 use std::time::Duration;
 
 /// Events that can occur in the application
@@ -37,6 +37,11 @@ impl EventHandler {
 /// Handle keyboard input for the application
 pub fn handle_key_event(app: &mut crate::tui::App, key: KeyEvent) -> Result<()> {
     use crate::tui::app::ViewMode;
+
+    // Ignore key repeat events to avoid duplicate characters (especially on Windows)
+    if key.kind != KeyEventKind::Press {
+        return Ok(());
+    }
 
     // Handle search mode separately
     if app.search_mode {

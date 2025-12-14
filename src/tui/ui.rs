@@ -98,7 +98,7 @@ fn render_footer(f: &mut Frame, area: Rect, app: &App) {
 }
 
 fn render_table_list(f: &mut Frame, area: Rect, app: &App) {
-    let Some(_db) = &app.database else {
+    let Some(db) = &app.database else {
         let msg = Paragraph::new("No database loaded")
             .style(Style::default().fg(Color::Red))
             .alignment(Alignment::Center)
@@ -107,9 +107,9 @@ fn render_table_list(f: &mut Frame, area: Rect, app: &App) {
         return;
     };
 
-    let visible_tables = app.get_visible_tables();
+    let visible_indices = app.get_visible_tables();
     
-    if visible_tables.is_empty() && !app.search_query.is_empty() {
+    if visible_indices.is_empty() && !app.search_query.is_empty() {
         let msg = Paragraph::new(format!("No tables match '{}'", app.search_query))
             .style(Style::default().fg(Color::Yellow))
             .alignment(Alignment::Center)
@@ -118,10 +118,12 @@ fn render_table_list(f: &mut Frame, area: Rect, app: &App) {
         return;
     }
 
-    let items: Vec<ListItem> = visible_tables
+    let items: Vec<ListItem> = visible_indices
         .iter()
-        .map(|(original_idx, table)| {
-            let style = if *original_idx == app.selected_table_index {
+        .enumerate()
+        .map(|(vis_idx, table_idx)| {
+            let table = &db.tables[*table_idx];
+            let style = if vis_idx == app.selected_visible_index {
                 Style::default()
                     .fg(Color::Yellow)
                     .add_modifier(Modifier::BOLD)

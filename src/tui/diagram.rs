@@ -83,7 +83,9 @@ fn render_table_with_relations<'a>(database: &'a Database, focused: &'a Table) -
 
     // Draw focused table - create owned strings
     let table_box = create_table_box_text(&focused.name, &focused.columns.iter().map(|c| c.name.as_str()).collect::<Vec<_>>(), true);
-    lines.push(Line::from(table_box));
+    for box_line in table_box.lines() {
+        lines.push(Line::from(box_line.to_string()));
+    }
     lines.push(Line::from(""));
 
     // Draw relationships
@@ -106,7 +108,9 @@ fn render_table_with_relations<'a>(database: &'a Database, focused: &'a Table) -
                 // Draw related table
                 let cols: Vec<&str> = rel_table.columns.iter().map(|c| c.name.as_str()).collect();
                 let rel_box = create_table_box_text(&rel_table.name, &cols, false);
-                lines.push(Line::from(rel_box));
+                for box_line in rel_box.lines() {
+                    lines.push(Line::from(box_line.to_string()));
+                }
                 lines.push(Line::from(""));
             }
         }
@@ -190,50 +194,44 @@ fn render_all_tables_overview<'a>(database: &'a Database) -> Vec<Line<'a>> {
 
 /// Create a text representation of a table box (returns owned String to avoid lifetime issues)
 fn create_table_box_text(name: &str, columns: &[&str], is_focused: bool) -> String {
-    let mut result = String::new();
+    let mut lines_vec = Vec::new();
     
-    // Limit width to prevent wrapping - max 20 chars for readability
-    let max_col_width = columns.iter().map(|c| c.len()).max().unwrap_or(0).min(20);
-    let box_width = name.len().max(max_col_width).min(20);
-    let border_char = if is_focused { "=" } else { "-" };
+    // Fixed width for all boxes - 18 chars
+    let box_width = 18;
+    let border = if is_focused { "=" } else { "-" };
 
     // Top border
-    result.push_str(&format!("+{}+\n", border_char.repeat(box_width + 2)));
+    lines_vec.push(format!("+{}+", border.repeat(box_width)));
 
-    // Table name (centered, truncate if too long)
+    // Table name (centered)
     let display_name = if name.len() > box_width {
         format!("{}...", &name[..box_width - 3])
     } else {
         name.to_string()
     };
-    result.push_str(&format!("| {:^width$} |\n", display_name, width = box_width));
+    lines_vec.push(format!("| {:^width$} |", display_name, width = box_width));
 
     // Separator
-    result.push_str(&format!("+{}+\n", border_char.repeat(box_width + 2)));
+    lines_vec.push(format!("+{}+", border.repeat(box_width)));
 
-    // Columns (show first 3 to keep compact)
-    let display_cols = if columns.len() > 3 {
-        &columns[..3]
-    } else {
-        columns
-    };
-
-    for col in display_cols {
+    // Show first 3 columns
+    let show_count = columns.len().min(3);
+    for col in &columns[..show_count] {
         let display_col = if col.len() > box_width {
             format!("{}...", &col[..box_width - 3])
         } else {
             col.to_string()
         };
-        result.push_str(&format!("| {:<width$} |\n", display_col, width = box_width));
+        lines_vec.push(format!("| {:<width$} |", display_col, width = box_width));
     }
 
     if columns.len() > 3 {
-        result.push_str(&format!("| {:<width$} |\n", format!("+{} more", columns.len() - 3), width = box_width));
+        lines_vec.push(format!("| {:<width$} |", format!("...+{} more", columns.len() - 3), width = box_width));
     }
 
     // Bottom border
-    result.push_str(&format!("+{}+", border_char.repeat(box_width + 2)));
+    lines_vec.push(format!("+{}+", border.repeat(box_width)));
 
-    result
+    lines_vec.join("\n")
 }
 

@@ -19,17 +19,17 @@ use std::time::Duration;
 #[command(name = "dbview")]
 #[command(author = "DBView Contributors")]
 #[command(version = "0.1.0")]
-#[command(about = "Beautiful database schema visualization in your terminal", long_about = None)]
+#[command(about = "精美的终端数据库结构可视化工具", long_about = None)]
 struct Args {
-    /// Database connection string or file path
-    /// Examples:
+    /// 数据库连接字符串或文件路径
+    /// 示例:
     ///   - SQLite: ./database.db
     ///   - PostgreSQL: postgres://user:pass@localhost/dbname
     ///   - MySQL: mysql://user:pass@localhost/dbname
     #[arg(value_name = "DATABASE")]
     database: String,
 
-    /// Tick rate in milliseconds
+    /// 刷新率 (毫秒)
     #[arg(short, long, default_value = "250")]
     tick_rate: u64,
 }
@@ -39,7 +39,7 @@ async fn main() -> Result<()> {
     let args = Args::parse();
 
     // Parse connection string
-    let (db_type, conn_str) = db::connector::parse_connection_string(&args.database)?;
+    let (db_type, conn_str) = db::parse_connection_string(&args.database)?;
     
     println!("Connecting to {} database...", db_type);
 

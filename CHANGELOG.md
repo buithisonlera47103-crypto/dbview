@@ -1,88 +1,87 @@
-# Changelog
+# 更新日志
 
-All notable changes to DBView will be documented in this file.
+DBView 的所有重要变更都将记录在此文件中。
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
+本项目遵循 [语义化版本控制](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
-## [Unreleased]
+## [未发布]
 
-### Added
-- Initial release preparation
-- Comprehensive documentation
-- Multi-platform CI/CD
+### 新增
+- 初始发布准备
+- 完整的文档支持
+- 多平台 CI/CD 流程
 
-## [0.1.0] - 2025-12-13 (planned)
+## [0.1.0] - 2025-12-13 (计划中)
 
-### Added
-- **Multi-Database Support**
-  - SQLite 3.x full support
-  - PostgreSQL 9.0+ support with advanced types (UUID, JSONB)
-  - MySQL 5.7+/8.0+ and MariaDB 10.x+ support
+### 新增
+- **多数据库支持**
+  - SQLite 3.x 完整支持
+  - PostgreSQL 9.0+ 支持（含 UUID, JSONB 等高级类型）
+  - MySQL 5.7+/8.0+ 及 MariaDB 10.x+ 支持
 
-- **Terminal UI**
-  - Beautiful TUI with ratatui
-  - 4 view modes: Table List, Details, ER Diagram, Help
-  - Vim-like navigation (j/k/g/G)
-  - Split-screen layout (30%/70%)
+- **终端用户界面 (TUI)**
+  - 基于 ratatui 构建的精美界面
+  - 4 种视图模式：表列表、详情、ER 图、帮助
+  - Vim 风格导航 (j/k/g/G)
+  - 分屏布局 (30%/70%)
   
-- **Search & Filter**
-  - Real-time table filtering with `/`
-  - Highlight matching text
-  - ESC to clear filter
+- **搜索与过滤**
+  - 实时表名过滤 (使用 `/`)
+  - 匹配文本高亮
+  - ESC 清除过滤
   
-- **ER Diagram Visualization**
-  - ASCII art table boxes
-  - Foreign key relationship arrows
-  - Focused table mode
-  - Schema overview mode
+- **ER 图可视化**
+  - ASCII 艺术风格的表结构框图
+  - 外键关系箭头展示
+  - 聚焦表模式
+  - 架构概览模式
 
-- **Export Functionality**
-  - Mermaid ER diagrams (GitHub/GitLab README ready)
-  - Markdown documentation tables
-  - SQL DDL (recreate schema)
-  - JSON schema export
+- **导出功能**
+  - Mermaid ER 图 (GitHub/GitLab README 友好)
+  - Markdown 文档表格
+  - SQL DDL (Schema 重建语句)
+  - JSON Schema 导出
 
-- **Smart Analysis**
-  - Missing index detection on foreign keys
-  - Duplicate index detection
-  - Dependency tree calculation
-  - Circular dependency detection
+- **智能分析**
+  - 外键缺失索引检测
+  - 重复索引检测
+  - 依赖树计算
+  - 循环依赖检测
 
-- **Read-Only Safety**
-  - 100% read-only operations
-  - Safe for production databases
-  - Only queries system tables
+- **只读安全**
+  - 100% 只读操作
+  - 生产环境数据库安全
+  - 仅查询系统表
 
-### Technical
-- Written in Rust for performance and safety
-- Async/await with tokio
-- Cross-platform: Linux, macOS, Windows
-- Static binaries (no runtime dependencies)
-- Comprehensive error handling
+### 技术特性
+- 使用 Rust 编写，确保高性能与安全性
+- 基于 tokio 的 Async/await 异步处理
+- 跨平台支持：Linux, macOS, Windows
+- 静态二进制文件 (无运行时依赖)
+- 全面的错误处理
 
-### Documentation
-- Quick start guide
-- Database-specific setup guides (PostgreSQL, MySQL)
-- Testing documentation
-- Contributing guidelines
-- Example code and demos
+### 文档
+- 快速开始指南
+- 数据库特定配置指南 (PostgreSQL, MySQL)
+- 测试文档
+- 贡献指南
+- 示例代码与演示
 
-### Development Tools
-- Multi-database Docker test suite
-- Schema export examples
-- Analysis demo tools
-- Automated verification scripts
+### 开发工具
+- 多数据库 Docker 测试套件
+- Schema 导出示例
+- 分析演示工具
+- 自动化验证脚本
 
-## Development Timeline
+## 开发时间线
 
-- **Week 1** (Dec 13): SQLite support + Basic TUI + ER diagrams
-- **Week 2** (Dec 13): PostgreSQL + MySQL + Search + Multi-panel
-- **Week 3** (Dec 13): Export + Analysis + Advanced features
-- **Week 4** (planned): Documentation + Packaging + Launch
+- **第 1 周** (12月13日): SQLite 支持 + 基础 TUI + ER 图
+- **第 2 周** (12月13日): PostgreSQL + MySQL + 搜索 + 多面板
+- **第 3 周** (12月13日): 导出 + 分析 + 高级功能
+- **第 4 周** (计划中): 文档 + 打包 + 发布
 
 ---
 
-[Unreleased]: https://github.com/yourusername/dbview/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/yourusername/dbview/releases/tag/v0.1.0
-
+[未发布]: https://github.com/buithisonlera47103-crypto/dbview/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/buithisonlera47103-crypto/dbview/releases/tag/v0.1.0

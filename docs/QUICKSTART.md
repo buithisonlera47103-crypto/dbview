@@ -15,7 +15,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ### 第二步：克隆项目
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/buithisonlera47103-crypto/dbview
 cd dbview
 ```
 
@@ -210,4 +210,3 @@ A: 不可以，DBView是只读工具，保证数据安全
 ---
 
 **享受探索数据库的乐趣！** 🎉
-

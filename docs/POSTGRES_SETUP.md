@@ -157,4 +157,3 @@ cargo run "postgres://user:pass@localhost/db?sslmode=disable"
 docker stop dbview-postgres
 docker rm dbview-postgres
 ```
-

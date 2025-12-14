@@ -3,9 +3,9 @@ name = "dbview"
 version = "0.1.0"
 edition = "2021"
 authors = ["DBView Contributors"]
-description = "Beautiful database schema visualization in your terminal"
+description = "精美的终端数据库结构可视化工具"
 license = "MIT"
-repository = "https://github.com/yourusername/dbview"
+repository = "https://github.com/buithisonlera47103-crypto/dbview"
 keywords = ["database", "tui", "cli", "schema", "visualization"]
 categories = ["command-line-utilities", "database"]
 

@@ -1,12 +1,12 @@
 # DBView 🔍
 
-> **Beautiful database schema visualization in your terminal**
+> **精美的终端数据库结构可视化工具**
 
-[![CI](https://github.com/yourusername/dbview/workflows/CI/badge.svg)](https://github.com/yourusername/dbview/actions)
+[![CI](https://github.com/Magic77Moon/dbview/workflows/CI/badge.svg)](https://github.com/Magic77Moon/dbview/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Crates.io](https://img.shields.io/crates/v/dbview.svg)](https://crates.io/crates/dbview)
 
-**DBView** is a blazing-fast TUI (Terminal User Interface) tool for visualizing and analyzing database schemas. No more heavy GUI tools or complex SQL queries - just point it at your database and explore with vim-like keybindings.
+**DBView** 是一款极速的 TUI（终端用户界面）工具，用于可视化和分析数据库结构。告别沉重的 GUI 工具和复杂的 SQL 查询——只需指向您的数据库，即可通过 Vim 风格的按键进行探索。
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -22,38 +22,38 @@
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## ✨ Features
+## ✨ 功能特性
 
-- 🚀 **Blazing Fast** - Written in Rust, starts in <100ms
-- 🎨 **Beautiful TUI** - Modern terminal UI with vim-like navigation
-- 🔌 **Multi-Database** - SQLite, PostgreSQL, MySQL/MariaDB
-- 📊 **ER Diagrams** - Visualize relationships in ASCII art
-- 🔍 **Smart Search** - Real-time table filtering with `/`
-- 📤 **Export** - Mermaid, Markdown, SQL DDL, JSON
-- 🔎 **Index Analysis** - Find missing and duplicate indexes
-- 🌳 **Dependency Tree** - Safe deletion order, circular dependency detection
-- 🔒 **Read-Only** - 100% safe for production databases
-- 💾 **Zero Config** - Works out of the box
+- 🚀 **极速启动** - Rust 编写，启动时间 <100ms
+- 🎨 **精美 TUI** - 现代终端界面，支持 Vim 风格导航
+- 🔌 **多数据库支持** - 支持 SQLite, PostgreSQL, MySQL/MariaDB
+- 📊 **ER 图可视化** - 以 ASCII 艺术形式直观展示表关系
+- 🔍 **智能搜索** - 使用 `/` 实时过滤表名
+- 📤 **导出功能** - 支持导出为 Mermaid, Markdown, SQL DDL, JSON
+- 🔎 **索引分析** - 发现缺失或重复的索引
+- 🌳 **依赖树** - 提供安全的删除顺序建议，检测循环依赖
+- 🔒 **只读模式** - 对生产环境数据库 100% 安全
+- 💾 **零配置** - 开箱即用
 
-## 🚀 Quick Start
+## 🚀 快速开始
 
-### Installation
+### 安装
 
 ```bash
-# From crates.io (coming soon)
+# 从 crates.io 安装 (即将推出)
 cargo install dbview
 
-# From source
-git clone https://github.com/yourusername/dbview
+# 从源码安装
+git clone https://github.com/buithisonlera47103-crypto/dbview
 cd dbview
 cargo install --path .
 
-# Or run directly
+# 或者直接运行
 cargo build --release
 ./target/release/dbview
 ```
 
-### Usage
+### 使用方法
 
 ```bash
 # SQLite
@@ -66,21 +66,21 @@ dbview postgres://user:password@localhost/dbname
 dbview mysql://user:password@localhost/dbname
 ```
 
-## 📖 Demo
+## 📖 演示
 
-### 1. Browse Tables
+### 1. 浏览表结构
 
-Navigate with `j/k`, search with `/`, view details with `Enter`:
+使用 `j/k` 导航，`/` 搜索，`Enter` 查看详情：
 
 ```
 Tables (5 total, 2 filtered)
   users (5 columns)
-  posts (6 columns)      ← selected
+  posts (6 columns)      ← 选中
   
 Press Tab to see details →
 ```
 
-### 2. View Schema Details
+### 2. 查看 Schema 详情
 
 ```
 Table: posts
@@ -94,180 +94,180 @@ Table: posts
    → user_id references users.id
 ```
 
-### 3. Visualize Relationships
+### 3. 关系可视化
 
 ```
-┌███████████┐
-│   users   │  (focused table)
-└─────┬─────┘
-      ↓ user_id
-┌───────────┐
-│   posts   │
-└───────────┘
+┌──────────────┐           ┌──────────────────┐           ┌──────────────┐
+│    users     │           │      posts       │           │   comments   │
+├──────────────┤           ├──────────────────┤           ├──────────────┤
+│ id       ────┼─────┐     │ id           ────┼─────┐     │ id           │
+│ name         │     └─────┼▶user_id          │     └─────┼▶post_id      │
+└──────────────┘           │ title            │           │ content      │
+                           └──────────────────┘           └──────────────┘
 ```
 
-### 4. Export Schema
+### 4. 导出 Schema
 
 ```bash
-# In TUI, press 'e' to export
-# Or use command line:
+# 在 TUI 中按 'e' 导出
+# 或使用命令行:
 dbview demo.db --export mermaid > schema.mermaid.md
 ```
 
-## 🎯 Key Features
+## 🎯 核心功能
 
-### Multi-Database Support
+### 多数据库支持
 
-| Database | Status | Version | Notes |
+| 数据库 | 状态 | 版本 | 说明 |
 |----------|--------|---------|-------|
-| SQLite | ✅ | 3.x | Full support |
-| PostgreSQL | ✅ | 9.0+ | UUID, JSONB, arrays |
-| MySQL | ✅ | 5.7+, 8.0+ | InnoDB foreign keys |
-| MariaDB | ✅ | 10.x+ | MySQL compatible |
+| SQLite | ✅ | 3.x | 完整支持 |
+| PostgreSQL | ✅ | 9.0+ | 支持 UUID, JSONB, 数组 |
+| MySQL | ✅ | 5.7+, 8.0+ | 支持 InnoDB 外键 |
+| MariaDB | ✅ | 10.x+ | 兼容 MySQL |
 
-### Smart Analysis
+### 智能分析
 
-- **Missing Index Detection** - Find foreign keys without indexes
-- **Duplicate Index Detection** - Eliminate redundant indexes
-- **Dependency Analysis** - Understand table relationships
-- **Circular Reference Detection** - Identify problematic cycles
+- **缺失索引检测** - 发现没有索引的外键
+- **重复索引检测** - 消除冗余索引
+- **依赖分析** - 理解表之间的关系
+- **循环引用检测** - 识别有问题的循环依赖
 
-### Export Formats
+### 导出格式
 
-- **Mermaid** - Embed in GitHub/GitLab README
-- **Markdown** - Complete documentation tables
-- **SQL DDL** - Recreate schema elsewhere
-- **JSON** - Machine-readable schema
+- **Mermaid** - 嵌入 GitHub/GitLab README
+- **Markdown** - 生成完整的文档表格
+- **SQL DDL** - 用于重建 Schema
+- **JSON** - 机器可读的 Schema 格式
 
-## ⌨️ Keyboard Shortcuts
+## ⌨️ 快捷键
 
-### Navigation
-- `j` / `↓` - Move down
-- `k` / `↑` - Move up
-- `g` - Jump to first table
-- `G` - Jump to last table
-- `PgUp` / `PgDn` - Page up/down
+### 导航
+- `j` / `↓` - 向下移动
+- `k` / `↑` - 向上移动
+- `g` - 跳转到第一张表
+- `G` - 跳转到最后一张表
+- `PgUp` / `PgDn` - 翻页
 
-### Views
-- `Tab` / `Space` - Switch view mode
-- `Enter` - View table details
-- `?` - Show help
+### 视图
+- `Tab` / `Space` - 切换视图模式
+- `Enter` - 查看表详情
+- `?` - 显示帮助
 
-### Search
-- `/` - Enter search mode
-- `ESC` - Exit search / Clear filter
+### 搜索
+- `/` - 进入搜索模式
+- `ESC` - 退出搜索 / 清除过滤器
 
-### General
-- `q` - Quit
-- `Ctrl+C` - Force quit
+### 通用
+- `q` - 退出
+- `Ctrl+C` - 强制退出
 
-## 🔒 Safety & Security
+## 🔒 安全性
 
-**DBView is 100% read-only:**
-- ✅ No `INSERT`, `UPDATE`, `DELETE` operations
-- ✅ Only queries `information_schema` and system tables
-- ✅ Safe to use on production databases
-- ✅ Recommends read-only user accounts
+**DBView 是 100% 只读的：**
+- ✅ 无 `INSERT`, `UPDATE`, `DELETE` 操作
+- ✅ 仅查询 `information_schema` 和系统表
+- ✅ 可安全用于生产环境数据库
+- ✅ 建议使用只读用户账号
 
 ```bash
-# Create read-only user (PostgreSQL)
+# 创建只读用户 (PostgreSQL)
 CREATE USER dbview_reader WITH PASSWORD 'xxx';
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO dbview_reader;
 
-# Connect safely
+# 安全连接
 dbview postgres://dbview_reader:xxx@localhost/production
 ```
 
-## 📊 Performance
+## 📊 性能表现
 
-| Metric | Value | Notes |
+| 指标 | 数值 | 说明 |
 |--------|-------|-------|
-| Binary Size | 2.9 MB | Fully static |
-| Startup Time | <100ms | SQLite |
-| Memory Usage | ~5-10 MB | Lightweight |
-| Database Size | Tested up to 1000+ tables | Lazy loading |
+| 二进制大小 | 2.9 MB | 完全静态链接 |
+| 启动时间 | <100ms | SQLite |
+| 内存占用 | ~5-10 MB | 轻量级 |
+| 数据库规模 | 测试过 1000+ 表 | 懒加载机制 |
 
-## 🛠️ Development
+## 🛠️ 开发指南
 
 ```bash
-# Run tests
+# 运行测试
 cargo test
 
-# Run clippy
+# 运行 clippy
 cargo clippy
 
-# Format code
+# 格式化代码
 cargo fmt
 
-# Run with demo database
+# 使用演示数据库运行
 cargo run --example create_demo
 cargo run demo.db
 ```
 
-## 🤝 Contributing
+## 🤝 贡献指南
 
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+欢迎贡献代码！请查看 [CONTRIBUTING.md](docs/CONTRIBUTING.md) 了解详情。
 
-## 📝 Documentation
+## 📝 文档
 
-- [Quick Start Guide](docs/QUICKSTART.md)
-- [PostgreSQL Setup](docs/POSTGRES_SETUP.md)
-- [MySQL Setup](docs/MYSQL_SETUP.md)
-- [Contributing Guide](docs/CONTRIBUTING.md)
-- [Launch Plan](docs/LAUNCH_PLAN.md)
+- [快速开始指南](docs/QUICKSTART.md)
+- [PostgreSQL 设置](docs/POSTGRES_SETUP.md)
+- [MySQL 设置](docs/MYSQL_SETUP.md)
+- [贡献指南](docs/CONTRIBUTING.md)
+- [发布计划](docs/LAUNCH_PLAN.md)
 
-## 📜 License
+## 📜 许可证
 
-MIT License - see [LICENSE](LICENSE) for details
+MIT License - 详见 [LICENSE](LICENSE) 文件
 
-## 🌟 Why DBView?
+## 🌟 为什么选择 DBView?
 
-### vs GUI Tools (DBeaver, pgAdmin)
-- ✅ Faster startup (<100ms vs 10s+)
-- ✅ Lighter weight (3MB vs 200MB+)
-- ✅ Terminal-native (SSH-friendly)
-- ✅ Vim keybindings
+### 对比 GUI 工具 (DBeaver, pgAdmin)
+- ✅ 启动更快 (<100ms vs 10s+)
+- ✅ 更轻量 (3MB vs 200MB+)
+- ✅ 终端原生 (SSH 友好)
+- ✅ Vim 快捷键
 
-### vs CLI Tools (psql, mysql)
-- ✅ Visual ER diagrams
-- ✅ Interactive navigation
-- ✅ No SQL knowledge required
-- ✅ Cross-database compatible
+### 对比 CLI 工具 (psql, mysql)
+- ✅ 可视化 ER 图
+- ✅ 交互式导航
+- ✅ 无需熟练掌握 SQL
+- ✅ 跨数据库兼容
 
-### vs Schema Export Tools
-- ✅ Real-time exploration
-- ✅ Multiple export formats
-- ✅ Analysis & recommendations
-- ✅ Beautiful visualizations
+### 对比 Schema 导出工具
+- ✅ 实时探索
+- ✅ 多种导出格式
+- ✅ 分析与建议
+- ✅ 精美的可视化
 
-## 🎯 Roadmap
+## 🎯 路线图
 
-- [x] SQLite support
-- [x] PostgreSQL support
-- [x] MySQL support
-- [x] ER diagram visualization
-- [x] Search/filter
-- [x] Export (Mermaid, Markdown, SQL)
-- [x] Index analysis
-- [x] Dependency detection
-- [ ] SQL Server support
-- [ ] Oracle support
-- [ ] Interactive query builder
-- [ ] Schema diff tool
+- [x] SQLite 支持
+- [x] PostgreSQL 支持
+- [x] MySQL 支持
+- [x] ER 图可视化
+- [x] 搜索/过滤
+- [x] 导出 (Mermaid, Markdown, SQL)
+- [x] 索引分析
+- [x] 依赖检测
+- [ ] SQL Server 支持
+- [ ] Oracle 支持
+- [ ] 交互式查询构建器
+- [ ] Schema 差异对比工具
 
-## ⭐ Star History
+## ⭐ Star 历史
 
-[![Star History Chart](https://api.star-history.com/svg?repos=yourusername/dbview&type=Date)](https://star-history.com/#yourusername/dbview&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=Magic77Moon/dbview&type=Date)](https://star-history.com/#Magic77Moon/dbview&Date)
 
-## 🙏 Acknowledgments
+## 🙏 致谢
 
-Built with:
-- [Rust](https://www.rust-lang.org/) - Systems programming language
-- [ratatui](https://github.com/ratatui-org/ratatui) - Terminal UI framework
-- [tokio](https://tokio.rs/) - Async runtime
+构建于：
+- [Rust](https://www.rust-lang.org/) - 系统编程语言
+- [ratatui](https://github.com/ratatui-org/ratatui) - 终端 UI 框架
+- [tokio](https://tokio.rs/) - 异步运行时
 
 ---
 
-**Made with ❤️ by the DBView community**
+**由 DBView 社区用 ❤️ 制作**
 
-If you find DBView useful, please consider giving it a ⭐ on GitHub!
+如果您觉得 DBView 有用，请在 GitHub 上给我们一颗 ⭐！

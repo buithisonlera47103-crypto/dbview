@@ -1,95 +1,95 @@
-# Contributing to DBView
+# 贡献指南
 
-Thank you for your interest in contributing to DBView! 🎉
+感谢您有兴趣为 DBView 做贡献！🎉
 
-## Getting Started
+## 快速开始
 
-1. Fork the repository
-2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/dbview`
-3. Create a branch: `git checkout -b feature/amazing-feature`
-4. Make your changes
-5. Test: `cargo test && cargo clippy`
-6. Commit: `git commit -m 'Add amazing feature'`
-7. Push: `git push origin feature/amazing-feature`
-8. Open a Pull Request
+1. Fork 本仓库
+2. 克隆您的 Fork: `git clone https://github.com/Magic77Moon/dbview`
+3. 创建分支: `git checkout -b feature/amazing-feature`
+4. 进行修改
+5. 测试: `cargo test && cargo clippy`
+6. 提交: `git commit -m 'Add amazing feature'`
+7. 推送: `git push origin feature/amazing-feature`
+8. 提交 Pull Request
 
-## Development Setup
+## 开发环境设置
 
-### Prerequisites
+### 前置条件
 
 - Rust 1.70+ (`rustup update`)
-- Docker (for database testing)
+- Docker (用于数据库测试)
 
-### Build and Run
+### 构建和运行
 
 ```bash
-# Debug build
+# Debug 构建
 cargo build
 cargo run demo.db
 
-# Release build
+# Release 构建
 cargo build --release
 
-# Run tests
+# 运行测试
 cargo test
 
-# Run examples
+# 运行示例
 cargo run --example create_demo
 cargo run --example export_demo
 ```
 
-### Testing with Docker
+### 使用 Docker 进行测试
 
 ```bash
-# Test all databases
+# 测试所有数据库
 ./test_all_databases.sh  # Linux/Mac
 .\test_all_databases.ps1  # Windows
 ```
 
-## Code Style
+## 代码风格
 
-- Follow Rust standard style (`cargo fmt`)
-- No compiler warnings (`cargo clippy`)
-- Add tests for new features
-- Document public APIs
+- 遵循 Rust 标准风格 (`cargo fmt`)
+- 无编译器警告 (`cargo clippy`)
+- 为新功能添加测试
+- 为公共 API 添加文档
 
-## Areas for Contribution
+## 贡献领域
 
-### High Priority
+### 高优先级
 
-- [ ] Oracle database support
-- [ ] SQL Server support
-- [ ] Schema diff tool
-- [ ] Custom color themes
-- [ ] Config file support
+- [ ] Oracle 数据库支持
+- [ ] SQL Server 支持
+- [ ] Schema 差异对比工具
+- [ ] 自定义颜色主题
+- [ ] 配置文件支持
 
-### Medium Priority
+### 中优先级
 
-- [ ] Export to PlantUML
-- [ ] Export to DOT/Graphviz
-- [ ] Query builder
-- [ ] Table data preview
-- [ ] Performance benchmarks
+- [ ] 导出为 PlantUML
+- [ ] 导出为 DOT/Graphviz
+- [ ] 查询构建器
+- [ ] 表数据预览
+- [ ] 性能基准测试
 
-### Good First Issues
+### 适合新手的 Issue
 
-- [ ] Add more keyboard shortcuts
-- [ ] Improve error messages
-- [ ] Add unit tests
-- [ ] Fix typos in documentation
-- [ ] Add examples for other databases
+- [ ] 添加更多快捷键
+- [ ] 改进错误信息
+- [ ] 添加单元测试
+- [ ] 修复文档拼写错误
+- [ ] 添加其他数据库的示例
 
-## Pull Request Guidelines
+## Pull Request 指南
 
-### Before Submitting
+### 提交前检查
 
-- [ ] Code compiles without warnings
-- [ ] All tests pass
-- [ ] Added tests for new features
-- [ ] Updated documentation
-- [ ] Followed code style guidelines
+- [ ] 代码无编译警告
+- [ ] 所有测试通过
+- [ ] 为新功能添加了测试
+- [ ] 更新了文档
+- [ ] 遵循代码风格指南
 
-### PR Title Format
+### PR 标题格式
 
 ```
 feat: Add Oracle database support
@@ -98,89 +98,89 @@ docs: Update installation guide
 test: Add MySQL integration tests
 ```
 
-### PR Description Template
+### PR 描述模板
 
 ```markdown
 ## Description
-Brief description of changes
+简要描述更改内容
 
 ## Type of Change
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Breaking change
-- [ ] Documentation update
+- [ ] Bug 修复
+- [ ] 新功能
+- [ ] 破坏性变更
+- [ ] 文档更新
 
 ## Testing
-How did you test this?
+您是如何测试的？
 
-## Screenshots (if applicable)
+## Screenshots (如有)
 ```
 
-## Architecture Overview
+## 架构概览
 
 ```
 dbview/
 ├── src/
-│   ├── db/          # Database connectors
-│   ├── models/      # Data structures
-│   ├── tui/         # Terminal UI
-│   ├── export/      # Export formats
-│   └── analyzer/    # Schema analysis
-├── examples/        # Usage examples
-└── tests/           # Integration tests
+│   ├── db/          # 数据库连接器
+│   ├── models/      # 数据结构
+│   ├── tui/         # 终端 UI
+│   ├── export/      # 导出格式
+│   └── analyzer/    # Schema 分析
+├── examples/        # 使用示例
+└── tests/           # 集成测试
 ```
 
-### Adding a New Database
+### 添加新数据库
 
-1. Create `src/db/yourdb.rs`
-2. Implement `DatabaseConnector` trait
-3. Add to `src/db/mod.rs`
-4. Update `src/main.rs` match statement
-5. Add setup guide (`YOURDB_SETUP.md`)
-6. Add tests
+1. 创建 `src/db/yourdb.rs`
+2. 实现 `DatabaseConnector` trait
+3. 添加到 `src/db/mod.rs`
+4. 更新 `src/main.rs` 的 match 语句
+5. 添加设置指南 (`YOURDB_SETUP.md`)
+6. 添加测试
 
-### Adding an Export Format
+### 添加导出格式
 
-1. Create `src/export/format.rs`
-2. Implement export function
-3. Add to `src/export/mod.rs`
-4. Add example usage
-5. Update documentation
+1. 创建 `src/export/format.rs`
+2. 实现导出函数
+3. 添加到 `src/export/mod.rs`
+4. 添加示例用法
+5. 更新文档
 
-## Testing
+## 测试
 
-### Unit Tests
+### 单元测试
 
 ```bash
 cargo test
 ```
 
-### Integration Tests
+### 集成测试
 
 ```bash
-# Create test database
+# 创建测试数据库
 cargo run --example create_demo
 
-# Test connection
+# 测试连接
 cargo run demo.db
 ```
 
-### Manual Testing Checklist
+### 手动测试清单
 
-- [ ] SQLite connection works
-- [ ] PostgreSQL connection works
-- [ ] MySQL connection works
-- [ ] Navigation works (j/k/g/G)
-- [ ] Search works (/)
-- [ ] View switching works (Tab)
-- [ ] Export works (all formats)
+- [ ] SQLite 连接正常
+- [ ] PostgreSQL 连接正常
+- [ ] MySQL 连接正常
+- [ ] 导航正常 (j/k/g/G)
+- [ ] 搜索正常 (/)
+- [ ] 视图切换正常 (Tab)
+- [ ] 导出正常 (所有格式)
 
-## Documentation
+## 文档
 
-### Code Documentation
+### 代码文档
 
 ```rust
-/// Brief description
+/// 简要描述
 ///
 /// # Examples
 ///
@@ -190,39 +190,38 @@ cargo run demo.db
 pub fn example() {}
 ```
 
-### User Documentation
+### 用户文档
 
-Update relevant `.md` files:
-- `README.md` - Main project readme
-- `QUICKSTART.md` - Getting started guide
-- Database-specific guides
+更新相关的 `.md` 文件：
+- `README.md` - 主要项目说明
+- `QUICKSTART.md` - 快速开始指南
+- 特定数据库指南
 
-## Release Process
+## 发布流程
 
-1. Update version in `Cargo.toml`
-2. Update `CHANGELOG.md`
-3. Create git tag: `git tag v0.x.0`
-4. Push tag: `git push --tags`
-5. GitHub Actions will build and publish
+1. 更新 `Cargo.toml` 版本号
+2. 更新 `CHANGELOG.md`
+3. 创建 git tag: `git tag v0.x.0`
+4. 推送 tag: `git push --tags`
+5. GitHub Actions 将自动构建和发布
 
-## Community
+## 社区
 
-- GitHub Issues - Bug reports and feature requests
-- GitHub Discussions - Questions and ideas
-- Pull Requests - Code contributions
+- GitHub Issues - Bug 报告和功能请求
+- GitHub Discussions - 提问和想法交流
+- Pull Requests - 代码贡献
 
-## Code of Conduct
+## 行为准则
 
-- Be respectful and inclusive
-- Provide constructive feedback
-- Help others learn
+- 尊重和包容
+- 提供建设性反馈
+- 帮助他人学习
 
-## Questions?
+## 有问题？
 
-- Open an [Issue](https://github.com/yourusername/dbview/issues)
-- Start a [Discussion](https://github.com/yourusername/dbview/discussions)
+- 提交 [Issue](https://github.com/buithisonlera47103-crypto/dbview/issues)
+- 发起 [Discussion](https://github.com/buithisonlera47103-crypto/dbview/discussions)
 
 ---
 
-**Thank you for contributing to DBView!** 🙏
-
+**感谢您为 DBView 做出的贡献！** 🙏

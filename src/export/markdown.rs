@@ -1,6 +1,7 @@
 use crate::models::Database;
 
 /// Export database schema as Markdown tables
+#[allow(dead_code)]
 pub fn export_markdown(database: &Database) -> String {
     let mut output = String::new();
     

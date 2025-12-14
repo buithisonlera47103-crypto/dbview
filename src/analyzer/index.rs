@@ -1,5 +1,6 @@
 use crate::models::{Database, Table};
 
+#[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct IndexAnalysis {
     pub missing_fk_indexes: Vec<MissingIndex>,
@@ -7,6 +8,7 @@ pub struct IndexAnalysis {
     pub unused_indexes: Vec<String>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct MissingIndex {
     pub table_name: String,
@@ -14,6 +16,7 @@ pub struct MissingIndex {
     pub reason: String,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct DuplicateIndex {
     pub table_name: String,
@@ -23,6 +26,7 @@ pub struct DuplicateIndex {
 }
 
 /// Analyze database indexes and find potential issues
+#[allow(dead_code)]
 pub fn analyze_indexes(database: &Database) -> IndexAnalysis {
     let mut analysis = IndexAnalysis {
         missing_fk_indexes: Vec::new(),
@@ -64,6 +68,7 @@ pub fn analyze_indexes(database: &Database) -> IndexAnalysis {
     analysis
 }
 
+#[allow(dead_code)]
 fn has_index_on_column(table: &Table, column: &str) -> bool {
     table.indexes.iter().any(|idx| {
         idx.columns.len() == 1 && idx.columns[0] == column

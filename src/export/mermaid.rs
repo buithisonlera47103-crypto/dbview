@@ -1,6 +1,7 @@
 use crate::models::Database;
 
 /// Export database schema as Mermaid ER diagram
+#[allow(dead_code)]
 pub fn export_mermaid(database: &Database) -> String {
     let mut output = String::new();
     
@@ -54,6 +55,7 @@ pub fn export_mermaid(database: &Database) -> String {
 }
 
 /// Sanitize table/column names for Mermaid (remove special chars, spaces)
+#[allow(dead_code)]
 fn sanitize_name(name: &str) -> String {
     name.replace(' ', "_")
         .replace('-', "_")

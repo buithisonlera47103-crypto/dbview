@@ -1,6 +1,7 @@
 use crate::models::Database;
 
 /// Export database schema as SQL DDL statements
+#[allow(dead_code)]
 pub fn export_sql(database: &Database) -> String {
     let mut output = String::new();
     
@@ -96,6 +97,7 @@ pub fn export_sql(database: &Database) -> String {
 }
 
 /// Quote SQL identifiers to handle special characters
+#[allow(dead_code)]
 fn quote_identifier(name: &str) -> String {
     if name.contains(' ') || name.contains('-') || is_reserved_keyword(name) {
         format!("\"{}\"", name)
@@ -104,6 +106,7 @@ fn quote_identifier(name: &str) -> String {
     }
 }
 
+#[allow(dead_code)]
 fn is_reserved_keyword(name: &str) -> bool {
     let keywords = ["SELECT", "FROM", "WHERE", "TABLE", "INDEX", "CREATE", "DROP", "USER", "ORDER", "GROUP"];
     keywords.contains(&name.to_uppercase().as_str())

@@ -71,13 +71,15 @@ fn render_header(f: &mut Frame, area: Rect, app: &App) {
 
 fn render_footer(f: &mut Frame, area: Rect, app: &App) {
     let help_text = if app.search_mode {
-        format!("Search: {} | ESC: Exit search | Enter: Confirm", app.search_query)
+        format!("Search: {} | ESC: Exit | Enter: Confirm", app.search_query)
     } else if !app.search_query.is_empty() {
         format!("Filter: '{}' | /: New search | ESC: Clear", app.search_query)
     } else {
         match app.view_mode {
-            ViewMode::Help => "q/ESC: Back".to_string(),
-            _ => "/: Search | g/G: Jump | PgUp/PgDn: Page | Tab: Switch | q: Quit".to_string(),
+            ViewMode::Help => "q/ESC: Back to List".to_string(),
+            ViewMode::TableList => "Tab: View Details | /: Search | g/G: Jump | ?: Help | q: Quit".to_string(),
+            ViewMode::TableDetail => "Tab: ER Diagram | Enter: Back to List | q: Quit".to_string(),
+            ViewMode::ErDiagram => "Tab: Back to List | Enter: Details | q: Quit".to_string(),
         }
     };
 
@@ -156,7 +158,10 @@ fn render_table_list(f: &mut Frame, area: Rect, app: &App) {
     let title = if !app.search_query.is_empty() {
         format!("Tables - Filter: '{}'", app.search_query)
     } else {
-        "Tables (/: search, g/G: jump)".to_string()
+        match app.view_mode {
+            ViewMode::TableList => "Tables (Tab: View Details | /: Search)".to_string(),
+            _ => "Tables (Select with j/k)".to_string(),
+        }
     };
 
     let list = List::new(items)

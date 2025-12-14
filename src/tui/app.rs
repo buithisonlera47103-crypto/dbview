@@ -124,11 +124,21 @@ impl App {
 
     pub fn toggle_view(&mut self) {
         self.view_mode = match self.view_mode {
-            ViewMode::TableList => ViewMode::TableDetail,
-            ViewMode::TableDetail => ViewMode::ErDiagram,
-            ViewMode::ErDiagram => ViewMode::TableList,
-            ViewMode::Help => ViewMode::TableList,
+            ViewMode::TableList => ViewMode::TableDetail,  // Tab: 进入详情视图（分屏）
+            ViewMode::TableDetail => ViewMode::ErDiagram,  // Tab: 切换到ER图（分屏）
+            ViewMode::ErDiagram => ViewMode::TableList,    // Tab: 回到单列表
+            ViewMode::Help => ViewMode::TableList,         // Tab: 退出帮助
         };
+    }
+    
+    #[allow(dead_code)]
+    pub fn toggle_right_panel(&mut self) {
+        // 只在分屏模式下切换右侧面板
+        match self.view_mode {
+            ViewMode::TableDetail => self.view_mode = ViewMode::ErDiagram,
+            ViewMode::ErDiagram => self.view_mode = ViewMode::TableDetail,
+            _ => {}
+        }
     }
 
     pub fn show_help(&mut self) {

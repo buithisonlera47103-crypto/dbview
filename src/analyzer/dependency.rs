@@ -1,24 +1,28 @@
 use crate::models::Database;
 use std::collections::{HashMap, HashSet};
 
+#[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct DependencyAnalysis {
     pub dependency_tree: Vec<DependencyLevel>,
     pub circular_dependencies: Vec<CircularDependency>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct DependencyLevel {
     pub level: usize,
     pub tables: Vec<String>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct CircularDependency {
     pub tables: Vec<String>,
 }
 
 /// Analyze table dependencies and detect circular references
+#[allow(dead_code)]
 pub fn analyze_dependencies(database: &Database) -> DependencyAnalysis {
     let mut analysis = DependencyAnalysis {
         dependency_tree: Vec::new(),
@@ -66,6 +70,7 @@ pub fn analyze_dependencies(database: &Database) -> DependencyAnalysis {
     analysis
 }
 
+#[allow(dead_code)]
 fn detect_cycle(
     node: &str,
     graph: &HashMap<String, HashSet<String>>,
@@ -96,6 +101,7 @@ fn detect_cycle(
     None
 }
 
+#[allow(dead_code)]
 fn calculate_dependency_levels(
     dependencies: &HashMap<String, HashSet<String>>,
 ) -> Vec<DependencyLevel> {

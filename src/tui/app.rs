@@ -74,45 +74,36 @@ impl App {
     }
 
     pub fn next_table(&mut self) {
-        let visible = self.get_visible_tables();
-        if !visible.is_empty() {
-            // Find current position in filtered list
-            let current_pos = visible.iter()
-                .position(|(idx, _)| *idx == self.selected_table_index)
-                .unwrap_or(0);
-            
-            let next_pos = (current_pos + 1) % visible.len();
-            self.selected_table_index = visible[next_pos].0;
+        if let Some(db) = &self.database {
+            let table_count = db.tables.len();
+            if table_count > 0 {
+                self.selected_table_index = (self.selected_table_index + 1) % table_count;
+            }
         }
     }
 
     pub fn previous_table(&mut self) {
-        let visible = self.get_visible_tables();
-        if !visible.is_empty() {
-            let current_pos = visible.iter()
-                .position(|(idx, _)| *idx == self.selected_table_index)
-                .unwrap_or(0);
-            
-            let prev_pos = if current_pos == 0 {
-                visible.len() - 1
-            } else {
-                current_pos - 1
-            };
-            self.selected_table_index = visible[prev_pos].0;
+        if let Some(db) = &self.database {
+            let table_count = db.tables.len();
+            if table_count > 0 {
+                if self.selected_table_index == 0 {
+                    self.selected_table_index = table_count - 1;
+                } else {
+                    self.selected_table_index -= 1;
+                }
+            }
         }
     }
 
     pub fn jump_to_first(&mut self) {
-        let visible = self.get_visible_tables();
-        if let Some((idx, _)) = visible.first() {
-            self.selected_table_index = *idx;
-        }
+        self.selected_table_index = 0;
     }
 
     pub fn jump_to_last(&mut self) {
-        let visible = self.get_visible_tables();
-        if let Some((idx, _)) = visible.last() {
-            self.selected_table_index = *idx;
+        if let Some(db) = &self.database {
+            if !db.tables.is_empty() {
+                self.selected_table_index = db.tables.len() - 1;
+            }
         }
     }
 

@@ -192,35 +192,47 @@ fn render_all_tables_overview<'a>(database: &'a Database) -> Vec<Line<'a>> {
 fn create_table_box_text(name: &str, columns: &[&str], is_focused: bool) -> String {
     let mut result = String::new();
     
-    let max_width = columns.iter().map(|c| c.len()).max().unwrap_or(0).max(name.len()) + 4;
-    let border_char = if is_focused { "█" } else { "─" };
+    // Limit width to prevent wrapping - max 20 chars for readability
+    let max_col_width = columns.iter().map(|c| c.len()).max().unwrap_or(0).min(20);
+    let box_width = name.len().max(max_col_width).min(20);
+    let border_char = if is_focused { "=" } else { "-" };
 
     // Top border
-    result.push_str(&format!("┌{}{}{}┐\n", border_char, border_char.repeat(max_width), border_char));
+    result.push_str(&format!("+{}+\n", border_char.repeat(box_width + 2)));
 
-    // Table name
-    result.push_str(&format!("│ {:^width$} │\n", name, width = max_width));
+    // Table name (centered, truncate if too long)
+    let display_name = if name.len() > box_width {
+        format!("{}...", &name[..box_width - 3])
+    } else {
+        name.to_string()
+    };
+    result.push_str(&format!("| {:^width$} |\n", display_name, width = box_width));
 
     // Separator
-    result.push_str(&format!("├{}{}{}┤\n", border_char, border_char.repeat(max_width), border_char));
+    result.push_str(&format!("+{}+\n", border_char.repeat(box_width + 2)));
 
-    // Columns (show first 5, then ellipsis if more)
-    let display_cols = if columns.len() > 5 {
-        &columns[..5]
+    // Columns (show first 3 to keep compact)
+    let display_cols = if columns.len() > 3 {
+        &columns[..3]
     } else {
         columns
     };
 
     for col in display_cols {
-        result.push_str(&format!("│ {:<width$} │\n", col, width = max_width));
+        let display_col = if col.len() > box_width {
+            format!("{}...", &col[..box_width - 3])
+        } else {
+            col.to_string()
+        };
+        result.push_str(&format!("| {:<width$} |\n", display_col, width = box_width));
     }
 
-    if columns.len() > 5 {
-        result.push_str(&format!("│ {:<width$} │\n", format!("... {} more", columns.len() - 5), width = max_width));
+    if columns.len() > 3 {
+        result.push_str(&format!("| {:<width$} |\n", format!("+{} more", columns.len() - 3), width = box_width));
     }
 
     // Bottom border
-    result.push_str(&format!("└{}{}{}┘", border_char, border_char.repeat(max_width), border_char));
+    result.push_str(&format!("+{}+", border_char.repeat(box_width + 2)));
 
     result
 }

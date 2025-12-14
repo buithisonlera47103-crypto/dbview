@@ -1,16 +1,16 @@
+mod analyzer;
 mod db;
+mod export;
 mod models;
 mod tui;
-mod export;
-mod analyzer;
 
 use anyhow::Result;
 use clap::Parser;
-use db::connector::DatabaseConnector;
 use crossterm::{
     execute,
     terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
 };
+use db::connector::DatabaseConnector;
 use ratatui::{backend::CrosstermBackend, Terminal};
 use std::io;
 use std::time::Duration;
@@ -40,7 +40,7 @@ async fn main() -> Result<()> {
 
     // Parse connection string
     let (db_type, conn_str) = db::parse_connection_string(&args.database)?;
-    
+
     println!("Connecting to {} database...", db_type);
 
     // Create appropriate connector based on database type
@@ -62,7 +62,10 @@ async fn main() -> Result<()> {
         }
     };
 
-    println!("Successfully loaded schema: {} tables found", database.tables.len());
+    println!(
+        "Successfully loaded schema: {} tables found",
+        database.tables.len()
+    );
 
     // Setup terminal
     enable_raw_mode()?;
@@ -74,7 +77,7 @@ async fn main() -> Result<()> {
     // Create app and run
     let mut app = tui::App::new();
     app.set_database(database);
-    
+
     let tick_rate = Duration::from_millis(args.tick_rate);
     let res = run_app(&mut terminal, app, tick_rate).await;
 

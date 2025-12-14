@@ -1,6 +1,6 @@
 use crate::db::connector::{DatabaseConnector, DatabaseType};
-use crate::models::*;
 use crate::models::schema::{IndexType, ReferentialAction, RelationType};
+use crate::models::*;
 use anyhow::{Context, Result};
 use async_trait::async_trait;
 use mysql_async::{prelude::*, Conn, OptsBuilder};
@@ -20,7 +20,7 @@ impl MySQLConnector {
 
     fn parse_column_type(mysql_type: &str) -> ColumnType {
         let type_lower = mysql_type.to_lowercase();
-        
+
         match type_lower.as_str() {
             // Integer types
             t if t.contains("tinyint(1)") => ColumnType::Boolean,
@@ -28,16 +28,17 @@ impl MySQLConnector {
             t if t.starts_with("smallint") => ColumnType::SmallInt,
             t if t.starts_with("mediumint") || t.starts_with("int") => ColumnType::Integer,
             t if t.starts_with("bigint") => ColumnType::BigInt,
-            
+
             // Floating point
             t if t.starts_with("float") => ColumnType::Real,
             t if t.starts_with("double") => ColumnType::Double,
-            
+
             // Decimal
-            t if t.starts_with("decimal") || t.starts_with("numeric") => {
-                ColumnType::Decimal { precision: 10, scale: 2 }
-            }
-            
+            t if t.starts_with("decimal") || t.starts_with("numeric") => ColumnType::Decimal {
+                precision: 10,
+                scale: 2,
+            },
+
             // String types
             t if t.starts_with("varchar") => {
                 let length = mysql_type
@@ -56,26 +57,28 @@ impl MySQLConnector {
                     .unwrap_or(1);
                 ColumnType::Char { length }
             }
-            t if t.starts_with("text") || t.starts_with("tinytext") 
-                || t.starts_with("mediumtext") || t.starts_with("longtext") => {
+            t if t.starts_with("text")
+                || t.starts_with("tinytext")
+                || t.starts_with("mediumtext")
+                || t.starts_with("longtext") =>
+            {
                 ColumnType::Text
             }
-            
+
             // Binary
-            t if t.starts_with("blob") || t.starts_with("binary") 
-                || t.starts_with("varbinary") => {
+            t if t.starts_with("blob") || t.starts_with("binary") || t.starts_with("varbinary") => {
                 ColumnType::Blob
             }
-            
+
             // Date/Time
             "date" => ColumnType::Date,
             "time" => ColumnType::Time,
             "datetime" => ColumnType::DateTime,
             "timestamp" => ColumnType::Timestamp,
-            
+
             // JSON
             "json" => ColumnType::Json,
-            
+
             // Unknown
             _ => ColumnType::Unknown(mysql_type.to_string()),
         }
@@ -141,10 +144,7 @@ impl DatabaseConnector for MySQLConnector {
                 .await?;
 
             for (col_name, col_type, is_nullable, default_value, column_key) in columns {
-                let mut column = Column::new(
-                    col_name.clone(),
-                    Self::parse_column_type(&col_type),
-                );
+                let mut column = Column::new(col_name.clone(), Self::parse_column_type(&col_type));
                 column.nullable = is_nullable == "YES";
                 column.default_value = default_value;
 
@@ -211,7 +211,7 @@ impl DatabaseConnector for MySQLConnector {
                 .await?;
 
             // Group indexes by name
-            let mut indexes_map: std::collections::HashMap<String, (Vec<String>, bool)> = 
+            let mut indexes_map: std::collections::HashMap<String, (Vec<String>, bool)> =
                 std::collections::HashMap::new();
 
             for (index_name, column_name, non_unique) in indexes {
@@ -220,7 +220,7 @@ impl DatabaseConnector for MySQLConnector {
                     continue;
                 }
 
-                let is_unique = non_unique == false;
+                let is_unique = !non_unique;
                 indexes_map
                     .entry(index_name)
                     .or_insert((Vec::new(), is_unique))
@@ -276,4 +276,3 @@ impl DatabaseConnector for MySQLConnector {
         Ok(())
     }
 }
-

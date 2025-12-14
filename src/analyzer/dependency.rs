@@ -31,7 +31,7 @@ pub fn analyze_dependencies(database: &Database) -> DependencyAnalysis {
 
     // Build dependency graph
     let mut dependencies: HashMap<String, HashSet<String>> = HashMap::new();
-    
+
     for table in &database.tables {
         let table_deps: HashSet<String> = table
             .foreign_keys
@@ -39,14 +39,14 @@ pub fn analyze_dependencies(database: &Database) -> DependencyAnalysis {
             .map(|fk| fk.referenced_table.clone())
             .filter(|ref_table| ref_table != &table.name) // Exclude self-references
             .collect();
-        
+
         dependencies.insert(table.name.clone(), table_deps);
     }
 
     // Detect circular dependencies using DFS
     let mut visited = HashSet::new();
     let mut rec_stack = HashSet::new();
-    
+
     for table_name in dependencies.keys() {
         if !visited.contains(table_name) {
             if let Some(cycle) = detect_cycle(
@@ -56,9 +56,9 @@ pub fn analyze_dependencies(database: &Database) -> DependencyAnalysis {
                 &mut rec_stack,
                 &mut Vec::new(),
             ) {
-                analysis.circular_dependencies.push(CircularDependency {
-                    tables: cycle,
-                });
+                analysis
+                    .circular_dependencies
+                    .push(CircularDependency { tables: cycle });
             }
         }
     }
@@ -118,7 +118,9 @@ fn calculate_dependency_levels(
             }
 
             // Check if all dependencies are assigned
-            let all_deps_assigned = deps.iter().all(|dep| assigned.contains(dep) || dep == table);
+            let all_deps_assigned = deps
+                .iter()
+                .all(|dep| assigned.contains(dep) || dep == table);
 
             if all_deps_assigned {
                 current_level_tables.push(table.clone());
@@ -154,4 +156,3 @@ fn calculate_dependency_levels(
 
     levels
 }
-

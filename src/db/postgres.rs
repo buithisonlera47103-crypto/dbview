@@ -1,6 +1,6 @@
 use crate::db::connector::{DatabaseConnector, DatabaseType};
-use crate::models::*;
 use crate::models::schema::{IndexType, ReferentialAction, RelationType};
+use crate::models::*;
 use anyhow::{Context, Result};
 use async_trait::async_trait;
 use tokio_postgres::{Client, NoTls};
@@ -20,17 +20,17 @@ impl PostgresConnector {
 
     fn parse_column_type(pg_type: &str) -> ColumnType {
         let type_lower = pg_type.to_lowercase();
-        
+
         match type_lower.as_str() {
             // Integer types
             "smallint" | "int2" | "smallserial" | "serial2" => ColumnType::SmallInt,
             "integer" | "int" | "int4" | "serial" | "serial4" => ColumnType::Integer,
             "bigint" | "int8" | "bigserial" | "serial8" => ColumnType::BigInt,
-            
+
             // Floating point
             "real" | "float4" => ColumnType::Real,
             "double precision" | "float8" => ColumnType::Double,
-            
+
             // Character types
             t if t.starts_with("character varying") || t.starts_with("varchar") => {
                 // Try to extract length
@@ -51,30 +51,31 @@ impl PostgresConnector {
                 ColumnType::Char { length }
             }
             "text" => ColumnType::Text,
-            
+
             // Numeric
-            t if t.starts_with("numeric") || t.starts_with("decimal") => {
-                ColumnType::Decimal { precision: 10, scale: 2 }
-            }
-            
+            t if t.starts_with("numeric") || t.starts_with("decimal") => ColumnType::Decimal {
+                precision: 10,
+                scale: 2,
+            },
+
             // Boolean
             "boolean" | "bool" => ColumnType::Boolean,
-            
+
             // Date/Time
             "date" => ColumnType::Date,
             "time" | "time without time zone" => ColumnType::Time,
             "timestamp" | "timestamp without time zone" => ColumnType::DateTime,
             "timestamp with time zone" | "timestamptz" => ColumnType::Timestamp,
-            
+
             // JSON
             "json" | "jsonb" => ColumnType::Json,
-            
+
             // UUID
             "uuid" => ColumnType::Uuid,
-            
+
             // Binary
             "bytea" => ColumnType::Blob,
-            
+
             // Unknown
             _ => ColumnType::Unknown(pg_type.to_string()),
         }
@@ -97,7 +98,12 @@ impl DatabaseConnector for PostgresConnector {
     async fn connect(&mut self) -> Result<()> {
         let (client, connection) = tokio_postgres::connect(&self.connection_string, NoTls)
             .await
-            .with_context(|| format!("Failed to connect to PostgreSQL: {}", self.connection_string))?;
+            .with_context(|| {
+                format!(
+                    "Failed to connect to PostgreSQL: {}",
+                    self.connection_string
+                )
+            })?;
 
         // Spawn the connection to run in the background
         tokio::spawn(async move {
@@ -111,12 +117,16 @@ impl DatabaseConnector for PostgresConnector {
     }
 
     async fn extract_schema(&mut self) -> Result<Database> {
-        let client = self.client.as_ref().context("Not connected to PostgreSQL")?;
+        let client = self
+            .client
+            .as_ref()
+            .context("Not connected to PostgreSQL")?;
 
         // Extract database name from connection string
-        let db_name = self.connection_string
+        let db_name = self
+            .connection_string
             .split('/')
-            .last()
+            .next_back()
             .and_then(|s| s.split('?').next())
             .unwrap_or("postgres")
             .to_string();
@@ -158,10 +168,7 @@ impl DatabaseConnector for PostgresConnector {
                 let is_nullable: String = col_row.get(2);
                 let default_value: Option<String> = col_row.get(3);
 
-                let mut column = Column::new(
-                    col_name.clone(),
-                    Self::parse_column_type(&data_type),
-                );
+                let mut column = Column::new(col_name.clone(), Self::parse_column_type(&data_type));
                 column.nullable = is_nullable == "YES";
                 column.default_value = default_value;
 
@@ -260,7 +267,7 @@ impl DatabaseConnector for PostgresConnector {
                 .await?;
 
             // Group indexes by name
-            let mut indexes_map: std::collections::HashMap<String, (Vec<String>, bool, String)> = 
+            let mut indexes_map: std::collections::HashMap<String, (Vec<String>, bool, String)> =
                 std::collections::HashMap::new();
 
             for idx_row in index_rows {
@@ -295,10 +302,7 @@ impl DatabaseConnector for PostgresConnector {
 
             // Get row count (optional, may be slow for large tables)
             if let Ok(count_row) = client
-                .query_one(
-                    &format!("SELECT COUNT(*) FROM \"{}\"", table_name),
-                    &[],
-                )
+                .query_one(&format!("SELECT COUNT(*) FROM \"{}\"", table_name), &[])
                 .await
             {
                 let count: i64 = count_row.get(0);
@@ -334,4 +338,3 @@ impl DatabaseConnector for PostgresConnector {
         Ok(())
     }
 }
-

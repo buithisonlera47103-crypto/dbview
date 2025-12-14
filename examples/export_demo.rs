@@ -13,7 +13,11 @@ async fn main() -> anyhow::Result<()> {
     connector.connect().await?;
     let database = connector.extract_schema().await?;
 
-    println!("✓ Loaded database: {} ({} tables)\n", database.name, database.tables.len());
+    println!(
+        "✓ Loaded database: {} ({} tables)\n",
+        database.name,
+        database.tables.len()
+    );
 
     // Export to different formats
     println!("═══════════════════════════════════════════════════════════════");
@@ -68,4 +72,3 @@ async fn main() -> anyhow::Result<()> {
 
     Ok(())
 }
-

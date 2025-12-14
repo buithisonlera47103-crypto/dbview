@@ -126,4 +126,3 @@ pub fn handle_key_event(app: &mut crate::tui::App, key: KeyEvent) -> Result<()> 
 
     Ok(())
 }
-

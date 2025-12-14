@@ -32,8 +32,8 @@ fn main() -> Result<()> {
         let columns: Vec<(String, String, bool, bool)> = col_stmt
             .query_map([], |row| {
                 Ok((
-                    row.get::<_, String>(1)?,  // name
-                    row.get::<_, String>(2)?,  // type
+                    row.get::<_, String>(1)?,   // name
+                    row.get::<_, String>(2)?,   // type
                     row.get::<_, i32>(3)? != 0, // notnull
                     row.get::<_, i32>(5)? != 0, // pk
                 ))
@@ -44,8 +44,10 @@ fn main() -> Result<()> {
         for (name, type_, notnull, is_pk) in &columns {
             let null_str = if *notnull { "NOT NULL" } else { "NULL    " };
             let pk_str = if *is_pk { "[PK]" } else { "    " };
-            println!("│   • {:20} {:15} {} {}              │", 
-                name, type_, null_str, pk_str);
+            println!(
+                "│   • {:20} {:15} {} {}              │",
+                name, type_, null_str, pk_str
+            );
         }
 
         // Get foreign keys
@@ -53,9 +55,9 @@ fn main() -> Result<()> {
         let fks: Vec<(String, String, String)> = fk_stmt
             .query_map([], |row| {
                 Ok((
-                    row.get::<_, String>(3)?,  // from
-                    row.get::<_, String>(2)?,  // table
-                    row.get::<_, String>(4)?,  // to
+                    row.get::<_, String>(3)?, // from
+                    row.get::<_, String>(2)?, // table
+                    row.get::<_, String>(4)?, // to
                 ))
             })?
             .collect::<std::result::Result<Vec<_>, _>>()?;
@@ -64,20 +66,25 @@ fn main() -> Result<()> {
             println!("│                                                                   │");
             println!("│ Foreign Keys:                                                     │");
             for (from, ref_table, to) in &fks {
-                println!("│   → {}.{} references {}.{}                     │", 
-                    table_name, from, ref_table, to);
+                println!(
+                    "│   → {}.{} references {}.{}                     │",
+                    table_name, from, ref_table, to
+                );
             }
         }
 
         // Get row count
-        let count: i64 = conn.query_row(
-            &format!("SELECT COUNT(*) FROM {}", table_name),
-            [],
-            |row| row.get(0)
-        ).unwrap_or(0);
+        let count: i64 = conn
+            .query_row(&format!("SELECT COUNT(*) FROM {}", table_name), [], |row| {
+                row.get(0)
+            })
+            .unwrap_or(0);
 
         println!("│                                                                   │");
-        println!("│ Row count: {:7}                                               │", count);
+        println!(
+            "│ Row count: {:7}                                               │",
+            count
+        );
         println!("└{}┘", "─".repeat(70));
         println!();
     }
@@ -124,4 +131,3 @@ fn main() -> Result<()> {
 
     Ok(())
 }
-

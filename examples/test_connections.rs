@@ -13,18 +13,48 @@ fn main() {
     let test_cases = vec![
         // SQLite
         ("demo.db", DatabaseType::SQLite, "Local SQLite file"),
-        ("./database.sqlite", DatabaseType::SQLite, "Relative SQLite path"),
-        ("/path/to/db.sqlite3", DatabaseType::SQLite, "Absolute SQLite path"),
-        
+        (
+            "./database.sqlite",
+            DatabaseType::SQLite,
+            "Relative SQLite path",
+        ),
+        (
+            "/path/to/db.sqlite3",
+            DatabaseType::SQLite,
+            "Absolute SQLite path",
+        ),
         // PostgreSQL
-        ("postgres://localhost/mydb", DatabaseType::PostgreSQL, "PostgreSQL simple"),
-        ("postgresql://user:pass@host:5432/db", DatabaseType::PostgreSQL, "PostgreSQL full"),
-        ("postgres://user@remote.com/prod", DatabaseType::PostgreSQL, "PostgreSQL remote"),
-        
+        (
+            "postgres://localhost/mydb",
+            DatabaseType::PostgreSQL,
+            "PostgreSQL simple",
+        ),
+        (
+            "postgresql://user:pass@host:5432/db",
+            DatabaseType::PostgreSQL,
+            "PostgreSQL full",
+        ),
+        (
+            "postgres://user@remote.com/prod",
+            DatabaseType::PostgreSQL,
+            "PostgreSQL remote",
+        ),
         // MySQL
-        ("mysql://localhost/mydb", DatabaseType::MySQL, "MySQL simple"),
-        ("mysql://root:password@localhost:3306/db", DatabaseType::MySQL, "MySQL full"),
-        ("mysql://user@host/database", DatabaseType::MySQL, "MySQL remote"),
+        (
+            "mysql://localhost/mydb",
+            DatabaseType::MySQL,
+            "MySQL simple",
+        ),
+        (
+            "mysql://root:password@localhost:3306/db",
+            DatabaseType::MySQL,
+            "MySQL full",
+        ),
+        (
+            "mysql://user@host/database",
+            DatabaseType::MySQL,
+            "MySQL remote",
+        ),
     ];
 
     let mut passed = 0;
@@ -32,7 +62,7 @@ fn main() {
 
     for (conn_str, expected_type, description) in test_cases {
         print!("Testing: {:<40} ", description);
-        
+
         match parse_connection_string(conn_str) {
             Ok((db_type, _)) => {
                 if db_type == expected_type {
@@ -76,4 +106,3 @@ fn main() {
         std::process::exit(1);
     }
 }
-

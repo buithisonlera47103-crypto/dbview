@@ -6,7 +6,7 @@ use dbview::db::{connector::DatabaseConnector, parse_connection_string};
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     let args: Vec<String> = std::env::args().collect();
-    
+
     if args.len() < 2 {
         eprintln!("Usage: {} <connection_string>", args[0]);
         eprintln!();
@@ -18,12 +18,12 @@ async fn main() -> anyhow::Result<()> {
     }
 
     let conn_str = &args[1];
-    
+
     println!("╔══════════════════════════════════════════════════════════════╗");
     println!("║        DBView Connection Test (Non-Interactive)             ║");
     println!("╚══════════════════════════════════════════════════════════════╝");
     println!();
-    
+
     // Parse connection string
     println!("→ Parsing connection string: {}", conn_str);
     let (db_type, parsed_conn) = parse_connection_string(conn_str)?;
@@ -32,7 +32,7 @@ async fn main() -> anyhow::Result<()> {
 
     // Connect and extract schema
     println!("→ Connecting to {} database...", db_type);
-    
+
     let database = match db_type {
         dbview::db::DatabaseType::SQLite => {
             let mut connector = dbview::db::sqlite::SQLiteConnector::new(parsed_conn);
@@ -53,7 +53,7 @@ async fn main() -> anyhow::Result<()> {
 
     println!("✓ Connected successfully!");
     println!();
-    
+
     // Display schema summary
     println!("═══════════════════════════════════════════════════════════════");
     println!("Database: {}", database.name);
@@ -71,29 +71,35 @@ async fn main() -> anyhow::Result<()> {
         if let Some(count) = table.row_count {
             println!("   Row Count: {}", count);
         }
-        
+
         // Show columns
         for col in &table.columns {
-            let pk = if table.is_primary_key(&col.name) { " [PK]" } else { "" };
+            let pk = if table.is_primary_key(&col.name) {
+                " [PK]"
+            } else {
+                ""
+            };
             let null = if col.nullable { "NULL" } else { "NOT NULL" };
             println!("      • {} - {} {}{}", col.name, col.data_type, null, pk);
         }
-        
+
         // Show foreign keys
         if !table.foreign_keys.is_empty() {
             println!("   Foreign Keys:");
             for fk in &table.foreign_keys {
-                println!("      → {} → {}.{}", fk.column, fk.referenced_table, fk.referenced_column);
+                println!(
+                    "      → {} → {}.{}",
+                    fk.column, fk.referenced_table, fk.referenced_column
+                );
             }
         }
-        
+
         println!();
     }
 
     println!("╔══════════════════════════════════════════════════════════════╗");
     println!("║                   Test PASSED ✅                             ║");
     println!("╚══════════════════════════════════════════════════════════════╝");
-    
+
     Ok(())
 }
-

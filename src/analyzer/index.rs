@@ -41,7 +41,10 @@ pub fn analyze_indexes(database: &Database) -> IndexAnalysis {
                 analysis.missing_fk_indexes.push(MissingIndex {
                     table_name: table.name.clone(),
                     column_name: fk.column.clone(),
-                    reason: format!("Foreign key to {}.{}", fk.referenced_table, fk.referenced_column),
+                    reason: format!(
+                        "Foreign key to {}.{}",
+                        fk.referenced_table, fk.referenced_column
+                    ),
                 });
             }
         }
@@ -51,7 +54,7 @@ pub fn analyze_indexes(database: &Database) -> IndexAnalysis {
             for j in (i + 1)..table.indexes.len() {
                 let idx1 = &table.indexes[i];
                 let idx2 = &table.indexes[j];
-                
+
                 // Check if columns are the same
                 if idx1.columns == idx2.columns {
                     analysis.duplicate_indexes.push(DuplicateIndex {
@@ -71,8 +74,9 @@ pub fn analyze_indexes(database: &Database) -> IndexAnalysis {
 #[allow(dead_code)]
 fn has_index_on_column(table: &Table, column: &str) -> bool {
     table.indexes.iter().any(|idx| {
-        idx.columns.len() == 1 && idx.columns[0] == column
-        || (idx.columns.len() > 1 && idx.columns[0] == column) // Compound index with column as first
+        // Check if index starts with the column
+        // Case 1: Single column index on this column
+        // Case 2: Composite index starting with this column
+        !idx.columns.is_empty() && idx.columns[0] == column
     })
 }
-

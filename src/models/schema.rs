@@ -190,9 +190,14 @@ pub struct Index {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum IndexType {
+    /// B-Tree index
     BTree,
+    /// Hash index
     Hash,
+    /// GiST index (PostgreSQL)
     GiST,
+    /// GIN index (PostgreSQL)
+    #[allow(clippy::upper_case_acronyms)]
     GIN,
     Other(String),
 }
@@ -214,4 +219,3 @@ pub enum RelationType {
     ManyToOne,
     ManyToMany,
 }
-

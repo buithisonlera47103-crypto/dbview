@@ -1,6 +1,6 @@
 use crate::db::connector::{DatabaseConnector, DatabaseType};
-use crate::models::*;
 use crate::models::schema::{IndexType, RelationType};
+use crate::models::*;
 use anyhow::{Context, Result};
 use async_trait::async_trait;
 use rusqlite::{Connection, OpenFlags};
@@ -24,7 +24,7 @@ impl SQLiteConnector {
 
     fn parse_column_type(type_str: &str) -> ColumnType {
         let type_upper = type_str.to_uppercase();
-        
+
         if type_upper.contains("INT") {
             if type_upper.contains("BIG") {
                 ColumnType::BigInt
@@ -33,7 +33,10 @@ impl SQLiteConnector {
             } else {
                 ColumnType::Integer
             }
-        } else if type_upper.contains("CHAR") || type_upper.contains("CLOB") || type_upper.contains("TEXT") {
+        } else if type_upper.contains("CHAR")
+            || type_upper.contains("CLOB")
+            || type_upper.contains("TEXT")
+        {
             if type_upper.starts_with("VARCHAR") {
                 // Extract length from VARCHAR(n)
                 let length = type_str
@@ -55,14 +58,20 @@ impl SQLiteConnector {
             }
         } else if type_upper.contains("BLOB") {
             ColumnType::Blob
-        } else if type_upper.contains("REAL") || type_upper.contains("FLOA") || type_upper.contains("DOUB") {
+        } else if type_upper.contains("REAL")
+            || type_upper.contains("FLOA")
+            || type_upper.contains("DOUB")
+        {
             if type_upper.contains("DOUB") {
                 ColumnType::Double
             } else {
                 ColumnType::Real
             }
         } else if type_upper.contains("DECIMAL") || type_upper.contains("NUMERIC") {
-            ColumnType::Decimal { precision: 10, scale: 2 }
+            ColumnType::Decimal {
+                precision: 10,
+                scale: 2,
+            }
         } else if type_upper.contains("BOOL") {
             ColumnType::Boolean
         } else if type_upper.contains("DATE") {
@@ -117,25 +126,22 @@ impl DatabaseConnector for SQLiteConnector {
 
             // Get columns using PRAGMA table_info
             let mut pragma_stmt = conn.prepare(&format!("PRAGMA table_info({})", table_name))?;
-            
+
             let columns: Vec<(i32, String, String, bool, Option<String>, bool)> = pragma_stmt
                 .query_map([], |row| {
                     Ok((
-                        row.get(0)?,  // cid
-                        row.get(1)?,  // name
-                        row.get(2)?,  // type
-                        row.get::<_, i32>(3)? != 0,  // notnull
-                        row.get(4)?,  // dflt_value
-                        row.get::<_, i32>(5)? != 0,  // pk
+                        row.get(0)?,                // cid
+                        row.get(1)?,                // name
+                        row.get(2)?,                // type
+                        row.get::<_, i32>(3)? != 0, // notnull
+                        row.get(4)?,                // dflt_value
+                        row.get::<_, i32>(5)? != 0, // pk
                     ))
                 })?
                 .collect::<std::result::Result<Vec<_>, _>>()?;
 
             for (_cid, col_name, col_type, not_null, default_val, is_pk) in columns {
-                let mut column = Column::new(
-                    col_name.clone(),
-                    Self::parse_column_type(&col_type),
-                );
+                let mut column = Column::new(col_name.clone(), Self::parse_column_type(&col_type));
                 column.nullable = !not_null;
                 column.default_value = default_val;
 
@@ -148,13 +154,13 @@ impl DatabaseConnector for SQLiteConnector {
 
             // Get foreign keys using PRAGMA foreign_key_list
             let mut fk_stmt = conn.prepare(&format!("PRAGMA foreign_key_list({})", table_name))?;
-            
+
             let foreign_keys: Vec<(String, String, String)> = fk_stmt
                 .query_map([], |row| {
                     Ok((
-                        row.get::<_, String>(3)?,  // from (column)
-                        row.get::<_, String>(2)?,  // table (referenced table)
-                        row.get::<_, String>(4)?,  // to (referenced column)
+                        row.get::<_, String>(3)?, // from (column)
+                        row.get::<_, String>(2)?, // table (referenced table)
+                        row.get::<_, String>(4)?, // to (referenced column)
                     ))
                 })?
                 .collect::<std::result::Result<Vec<_>, _>>()?;
@@ -180,20 +186,21 @@ impl DatabaseConnector for SQLiteConnector {
 
             // Get indexes using PRAGMA index_list
             let mut idx_list_stmt = conn.prepare(&format!("PRAGMA index_list({})", table_name))?;
-            
+
             let index_names: Vec<(String, bool)> = idx_list_stmt
                 .query_map([], |row| {
                     Ok((
-                        row.get::<_, String>(1)?,  // name
-                        row.get::<_, i32>(2)? != 0,  // unique
+                        row.get::<_, String>(1)?,   // name
+                        row.get::<_, i32>(2)? != 0, // unique
                     ))
                 })?
                 .collect::<std::result::Result<Vec<_>, _>>()?;
 
             for (idx_name, is_unique) in index_names {
                 // Get index columns
-                let mut idx_info_stmt = conn.prepare(&format!("PRAGMA index_info({})", idx_name))?;
-                
+                let mut idx_info_stmt =
+                    conn.prepare(&format!("PRAGMA index_info({})", idx_name))?;
+
                 let idx_columns: Vec<String> = idx_info_stmt
                     .query_map([], |row| row.get::<_, Option<String>>(2))?
                     .filter_map(|r| r.ok().flatten())
@@ -204,13 +211,15 @@ impl DatabaseConnector for SQLiteConnector {
                         name: idx_name,
                         columns: idx_columns,
                         unique: is_unique,
-                        index_type: IndexType::BTree,  // SQLite primarily uses B-Tree
+                        index_type: IndexType::BTree, // SQLite primarily uses B-Tree
                     });
                 }
             }
 
             // Try to get row count (optional, might fail on large tables)
-            if let Ok(mut count_stmt) = conn.prepare(&format!("SELECT COUNT(*) FROM {}", table_name)) {
+            if let Ok(mut count_stmt) =
+                conn.prepare(&format!("SELECT COUNT(*) FROM {}", table_name))
+            {
                 if let Ok(count) = count_stmt.query_row([], |row| row.get::<_, i64>(0)) {
                     table.row_count = Some(count as u64);
                 }
@@ -238,4 +247,3 @@ impl DatabaseConnector for SQLiteConnector {
         Ok(())
     }
 }
-

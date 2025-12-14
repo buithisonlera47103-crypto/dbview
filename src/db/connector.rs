@@ -56,7 +56,9 @@ pub fn parse_connection_string(conn_str: &str) -> Result<(DatabaseType, String)>
     {
         Ok((DatabaseType::SQLite, conn_str.to_string()))
     } else {
-        anyhow::bail!("Unable to determine database type from connection string: {}", conn_str)
+        anyhow::bail!(
+            "Unable to determine database type from connection string: {}",
+            conn_str
+        )
     }
 }
-
